@@ -108,13 +108,17 @@ export default async function HomePage() {
     "หัวมันสำปะหลังสด คละ",
     "ข้าวโพดเลี้ยงสัตว์",
   ];
+  // วันที่ล่าสุดจริงของชุดข้อมูล — แสดงเฉพาะราคาของวันนั้น ไม่ปนราคาเก่าของสินค้าที่ไม่มีข้อมูลรอบล่าสุด
+  const latestPriceTime = allPrices.reduce((m, r) => Math.max(m, r.sourceDate.getTime()), 0);
   const headlinePrices: HomePriceRow[] = HEADLINE_KEYWORDS.map((kw) =>
-    allPrices.find((r) => r.productName.includes(kw) && r.priceAvg != null),
+    allPrices.find(
+      (r) => r.productName.includes(kw) && r.priceAvg != null && r.sourceDate.getTime() === latestPriceTime,
+    ),
   )
     .filter((r): r is NonNullable<typeof r> => Boolean(r))
     .map((r) => ({ name: r.productName, priceAvg: r.priceAvg as number, unit: r.unit }));
-  const priceDateTh = allPrices[0]
-    ? new Intl.DateTimeFormat("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short", year: "numeric" }).format(allPrices[0].sourceDate)
+  const priceDateTh = latestPriceTime
+    ? new Intl.DateTimeFormat("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short", year: "numeric" }).format(new Date(latestPriceTime))
     : null;
 
   return (

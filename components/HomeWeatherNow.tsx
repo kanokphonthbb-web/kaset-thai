@@ -46,6 +46,22 @@ function persistProvince(slug: string) {
 const dayTimeTh = new Intl.DateTimeFormat("th-TH", {
   timeZone: "Asia/Bangkok",
   weekday: "short",
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+const fullDateTh = new Intl.DateTimeFormat("th-TH", {
+  timeZone: "Asia/Bangkok",
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+const timeTh = new Intl.DateTimeFormat("th-TH", {
+  timeZone: "Asia/Bangkok",
   hour: "2-digit",
   minute: "2-digit",
 });
@@ -109,7 +125,11 @@ export default function HomeWeatherNow() {
 
       {weather ? (
         <>
-          <div className="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-1">
+          <p className="mt-3 text-sm text-stone">
+            {fullDateTh.format(new Date(weather.fetchedAt))} · อัปเดต{" "}
+            {timeTh.format(new Date(weather.fetchedAt))} น.
+          </p>
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-1">
             <span className="font-display text-4xl font-bold text-ink">
               {weather.now?.tempC != null ? `${num(weather.now.tempC)}°C` : "-"}
             </span>
