@@ -72,10 +72,10 @@ test("article SEO overrides are unique and within a useful title length", () => 
   assert.equal(articleSeoTitle("unlisted", "ชื่อเดิม"), "ชื่อเดิม");
 });
 
-test("thin products need two editorial signals before indexation", () => {
+test("safety-verified thin products are indexable; regulated thin products need two editorial signals", () => {
   const thin = product();
   assert.equal(productEditorialScore(thin), 0);
-  assert.equal(isProductIndexable(thin), false);
+  assert.equal(isProductIndexable(thin), true);
 
   const useful = product({
     whyNeeded: "เหตุผลประกอบที่อธิบายประโยชน์และบริบทการใช้งานจริงให้ผู้อ่านเข้าใจได้ชัดเจน",
@@ -148,7 +148,7 @@ test("buyer checklist stays useful and category-aware without changing indexabil
   assert.equal(checklist.length, 4);
   assert.ok(checklist.every((item) => item.length >= 40));
   assert.match(checklist.join(" "), /กำลัง|วัสดุ|อะไหล่|รับประกัน/u);
-  assert.equal(isProductIndexable(thin), false);
+  assert.equal(isProductIndexable(thin), true);
 });
 
 test("related product scoring rejects same-category products with a different intent", () => {

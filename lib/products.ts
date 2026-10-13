@@ -208,10 +208,12 @@ export function productEditorialScore(product: Product): number {
 }
 
 export function isProductIndexable(product: Product): boolean {
-  if (product.status !== "active" || productEditorialScore(product) < 2) return false;
+  if (product.status !== "active") return false;
   const safetyStatus = getProductSafetyStatus({ slug: product.slug, name: product.name });
+  // Owner decision 2026-10-13: every safety-verified active product page is indexed,
+  // regardless of editorial score. Regulated items still need the checks below.
   if (safetyStatus === "verified") return true;
-  if (safetyStatus === "do-not-show") return false;
+  if (safetyStatus === "do-not-show" || productEditorialScore(product) < 2) return false;
 
   // Some equipment names contain regulated terms because they are used around
   // feed, fertiliser, or spraying. A reviewed safe-equipment editorial template
