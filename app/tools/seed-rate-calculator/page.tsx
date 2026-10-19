@@ -169,7 +169,7 @@ export default function Page() {
       </div>
 
       <AffiliateRecommendations
-        tags={["เมล็ดพันธุ์"]}
+        context="seed-rate-calculator"
         heading="อุปกรณ์ที่เกี่ยวข้อง"
       />
     </ToolShell>

@@ -170,7 +170,7 @@ export default function Page() {
       </div>
 
       <AffiliateRecommendations
-        tags={["อาหารสัตว์", "รางอาหาร", "เครื่องชั่ง"]}
+        context="livestock-feed-cost-calculator"
         heading="อุปกรณ์ที่เกี่ยวข้อง"
       />
     </ToolShell>

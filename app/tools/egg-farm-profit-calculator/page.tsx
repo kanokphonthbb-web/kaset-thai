@@ -175,7 +175,7 @@ export default function Page() {
       </div>
 
       <AffiliateRecommendations
-        tags={["อาหารสัตว์", "รางอาหาร", "เครื่องชั่ง"]}
+        context="egg-farm-profit-calculator"
         heading="อุปกรณ์ที่เกี่ยวข้อง"
       />
     </ToolShell>

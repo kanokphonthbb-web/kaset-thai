@@ -5,6 +5,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
+import AffiliateClickTracker from "@/components/AffiliateClickTracker";
+import { classifyProduct } from "@/lib/productRelevance";
 import {
   getProductBySlug,
   getCanonicalProductAlternatives,
@@ -55,6 +57,7 @@ export default async function ProductDetailPage({ params }: Params) {
   const publicKeywords = productPublicKeywords(product);
   const buyerChecklist = productBuyerChecklist(product);
   const merchantAlternatives = await getCanonicalProductAlternatives(product.slug);
+  const productTypeId = classifyProduct(product)?.type ?? "unclassified";
 
   const related = product.category
     ? (await getProductsByCategory(product.category, 30))
@@ -232,6 +235,7 @@ export default async function ProductDetailPage({ params }: Params) {
                 )}
 
                 <div className="mt-8">
+                  <AffiliateClickTracker />
                   {merchantAlternatives.length > 1 && (
                     <h2 className="mb-3 font-display text-lg font-bold text-ink">
                       ตรวจสอบตัวเลือกจากร้านค้า
@@ -242,6 +246,9 @@ export default async function ProductDetailPage({ params }: Params) {
                       <a
                         key={alternative.slug}
                         href={alternative.affiliateLink}
+                        data-affiliate-product-id={alternative.id}
+                        data-affiliate-product-category={productTypeId}
+                        data-affiliate-position={index + 1}
                         target="_blank"
                         rel="sponsored nofollow noopener noreferrer"
                         className={index === 0 ? "btn-primary" : "btn-secondary"}

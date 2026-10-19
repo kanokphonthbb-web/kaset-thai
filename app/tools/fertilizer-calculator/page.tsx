@@ -130,7 +130,7 @@ export default function Page() {
         </div>
       </div>
 
-      <AffiliateRecommendations tags={["ปุ๋ย", "ปุ๋ยเคมี", "ปุ๋ยอินทรีย์"]} heading="สินค้าที่เกี่ยวข้อง" />
+      <AffiliateRecommendations context="fertilizer-calculator" heading="สินค้าที่เกี่ยวข้อง" />
     </ToolShell>
   );
 }

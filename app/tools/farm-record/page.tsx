@@ -34,7 +34,7 @@ export default function Page() {
       />
       <FarmRecord />
       <AffiliateRecommendations
-        tags={["สมุดบันทึก", "บัญชีฟาร์ม", "เครื่องชั่ง", "เครื่องพิมพ์ฉลาก", "ป้าย"]}
+        context="farm-record"
         heading="อุปกรณ์ที่เกี่ยวข้อง"
       />
     </ToolShell>

@@ -164,7 +164,7 @@ export default function Page() {
       </div>
 
       <AffiliateRecommendations
-        tags={["อาหารสัตว์", "เครื่องชั่ง", "สมุดบันทึก", "รางอาหาร"]}
+        context="fcr-calculator"
         heading="อุปกรณ์ที่เกี่ยวข้อง"
       />
     </ToolShell>

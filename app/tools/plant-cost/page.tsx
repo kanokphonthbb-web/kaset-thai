@@ -1,6 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import ToolShell from "@/components/ToolShell";
 import PlantCostCalculator from "@/components/tools/PlantCostCalculator";
+import AffiliateRecommendations from "@/components/AffiliateRecommendations";
 import { buildToolJsonLd } from "@/lib/toolSeo";
 
 const TITLE = "คำนวณต้นทุนปลูกพืช";
@@ -27,6 +28,7 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PlantCostCalculator />
+      <AffiliateRecommendations context="plant-cost" heading="อุปกรณ์ที่เกี่ยวข้อง" />
     </ToolShell>
   );
 }

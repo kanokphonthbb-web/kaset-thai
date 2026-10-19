@@ -4,6 +4,14 @@ import type { Prisma } from "@prisma/client";
 import Header from "./Header";
 import Footer from "./Footer";
 import ProductCard from "./ProductCard";
+import RecommendationTracker from "./RecommendationTracker";
+import {
+  articleContext,
+  classifyProduct,
+  isNonFarmProduct,
+  productCardName,
+  recommendProducts,
+} from "@/lib/productRelevance";
 import { tocFromHtml, stripInlineFaqSection } from "@/lib/blocks";
 import { SITE_URL } from "@/lib/site";
 import { prisma } from "@/lib/prisma";
@@ -17,8 +25,6 @@ import {
 import {
   getAllProducts,
   injectProductLinks,
-  findMatchingProducts,
-  getProductsByCategory,
   getProductsByShopeeIds,
   isProductIndexable,
   type Product,
@@ -178,34 +184,40 @@ export default async function DbArticleView({ post }: { post: DbPost }) {
     curatedShopeeIds = [];
   }
 
-  let related: Product[];
+  let related: { product: Product; type: string; reason?: string }[];
   let linkedContent: string;
 
   if (curatedShopeeIds.length > 0) {
-    related = (await getProductsByShopeeIds(curatedShopeeIds)).filter(isProductIndexable);
-    linkedContent = injectProductLinks(content, related, related.length);
+    // Hand-picked per article; only drop listings that are never farm products.
+    const curated = (await getProductsByShopeeIds(curatedShopeeIds)).filter(
+      (p) => isProductIndexable(p) && !isNonFarmProduct(p),
+    );
+    linkedContent = injectProductLinks(content, curated, curated.length);
+    related = curated.map((p) => {
+      const classified = classifyProduct(p);
+      return { product: p, type: classified?.type ?? "curated", reason: classified?.rule.reason };
+    });
+    // Top up with rule-based matches on the article topic (never random fill).
+    const context = related.length < 3 ? articleContext(`${post.title} ${post.focusKeyword ?? ""}`) : null;
+    if (context) {
+      const products = (await getAllProducts()).filter(isProductIndexable);
+      const extra = recommendProducts(products, context, {
+        max: 3 - related.length,
+        perType: 1,
+        excludeIds: related.map((r) => r.product.id),
+      });
+      related = [...related, ...extra];
+    }
   } else {
     const products = (await getAllProducts()).filter(isProductIndexable);
     linkedContent = injectProductLinks(content, products, 3);
 
-    related = findMatchingProducts(
-      `${post.title} ${post.focusKeyword} ${post.subcategory}`,
-      products,
-      3,
+    // Rule-based match on the article topic; no category top-up, so the block
+    // is hidden when nothing genuinely fits.
+    const context = articleContext(
+      `${post.title} ${post.focusKeyword ?? ""} ${post.subcategory ?? ""}`,
     );
-    if (related.length < 3 && post.category?.slug) {
-      const topUp = (await getProductsByCategory(post.category.slug, 3)).filter(
-        isProductIndexable,
-      );
-      const seen = new Set(related.map((p) => p.id));
-      for (const p of topUp) {
-        if (related.length >= 3) break;
-        if (!seen.has(p.id)) {
-          related.push(p);
-          seen.add(p.id);
-        }
-      }
-    }
+    related = context ? recommendProducts(products, context, { max: 3, perType: 1 }) : [];
   }
 
   const relatedArticles = await relatedArticlesPromise;
@@ -392,16 +404,24 @@ export default async function DbArticleView({ post }: { post: DbPost }) {
                 )}
 
                 {related.length > 0 && (
-                  <div className="mt-12 rounded-2xl bg-mist p-6">
+                  <div className="mt-12 rounded-2xl bg-mist p-6" data-rec-section>
+                    <RecommendationTracker placement="article" />
                     <h2 className="font-display text-2xl font-bold text-ink">
                       สินค้าที่อาจเป็นประโยชน์
                     </h2>
                     <p className="mt-2 text-[15px] text-stone">
                       หากคุณยังไม่รู้จะเริ่มหาอุปกรณ์หรือปัจจัยการผลิตที่เกี่ยวข้องยังไง สินค้าด้านล่างนี้อาจช่วยให้คุณไม่ต้องเสียเวลาหาใหม่
                     </p>
-                    <div className="mt-5 grid gap-4 sm:grid-cols-3">
-                      {related.map((p) => (
-                        <ProductCard key={p.id} product={p} compact />
+                    <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+                      {related.map((rec, index) => (
+                        <ProductCard
+                          key={rec.product.id}
+                          product={rec.product}
+                          compact
+                          displayName={productCardName(rec.product)}
+                          reason={rec.reason}
+                          recommendation={{ type: rec.type, position: index + 1 }}
+                        />
                       ))}
                     </div>
                   </div>

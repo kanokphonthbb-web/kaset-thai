@@ -172,7 +172,7 @@ export default function Page() {
       </div>
 
       <AffiliateRecommendations
-        tags={["โซลาร์เซลล์", "ปั๊มน้ำ"]}
+        context="solar-pump-calculator"
         heading="อุปกรณ์ที่เกี่ยวข้อง"
       />
     </ToolShell>

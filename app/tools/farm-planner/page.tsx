@@ -3,7 +3,7 @@ import { buildToolJsonLd } from "@/lib/toolSeo";
 import ToolShell from "@/components/ToolShell";
 import AffiliateRecommendations from "@/components/AffiliateRecommendations";
 import FarmPlanner from "@/components/tools/FarmPlanner";
-import { CATEGORY_PRODUCT_TAGS, type FarmingCategory } from "@/lib/farmPlanner";
+import { type FarmingCategory } from "@/lib/farmPlanner";
 
 const TITLE = "วางแผนว่าควรทำเกษตรอะไรดี";
 const DESCRIPTION =
@@ -35,7 +35,7 @@ export default function Page() {
       category,
       <AffiliateRecommendations
         key={category}
-        tags={CATEGORY_PRODUCT_TAGS[category]}
+        context={`farm-planner:${category}`}
         heading="อุปกรณ์ที่อาจต้องใช้"
       />,
     ]),

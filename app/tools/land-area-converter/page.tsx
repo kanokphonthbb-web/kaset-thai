@@ -120,7 +120,7 @@ export default function Page() {
       </div>
 
       <AffiliateRecommendations
-        tags={["เครื่องมือฟาร์ม", "อุปกรณ์วัด"]}
+        context="land-area-converter"
         heading="อุปกรณ์ที่เกี่ยวข้อง"
       />
     </ToolShell>

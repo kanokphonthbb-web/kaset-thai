@@ -11,11 +11,11 @@ import { isArticleIndexable } from "@/lib/articleNoindex.mjs";
 import { prisma } from "@/lib/prisma";
 import DbArticleView from "@/components/DbArticleView";
 import ProductCard from "@/components/ProductCard";
+import RecommendationTracker from "@/components/RecommendationTracker";
+import { articleContext, productCardName, recommendProducts } from "@/lib/productRelevance";
 import {
   getAllProducts,
   injectProductLinks,
-  findMatchingProducts,
-  getProductsByCategory,
   isProductIndexable,
   type Product,
 } from "@/lib/products";
@@ -152,23 +152,11 @@ export default async function ArticlePage({ params }: Params) {
   const allParagraphs = content.sections.flatMap((s) => s.body);
   const linkedParagraphs = linkProductsInParagraphs(allParagraphs, products, 3);
 
-  let relatedProducts: Product[] = findMatchingProducts(
-    `${article.title} ${content.lead} ${content.shortAnswer ?? ""}`,
-    products,
-    3,
-  );
-  const categorySlug = article.categoryHref.replace(/^\//, "");
-  if (relatedProducts.length < 3 && categorySlug) {
-    const topUp = await getProductsByCategory(categorySlug, 3);
-    const seen = new Set(relatedProducts.map((p) => p.id));
-    for (const p of topUp) {
-      if (relatedProducts.length >= 3) break;
-      if (!seen.has(p.id)) {
-        relatedProducts.push(p);
-        seen.add(p.id);
-      }
-    }
-  }
+  // Rule-based match on the article topic; hidden when nothing genuinely fits.
+  const productContext = articleContext(`${article.title} ${content.shortAnswer ?? ""}`);
+  const relatedProducts = productContext
+    ? recommendProducts(products, productContext, { max: 3, perType: 1 })
+    : [];
   let paraIdx = 0;
 
   // @graph: Article + BreadcrumbList (+ FAQPage — built from the SAME faqs array
@@ -430,16 +418,24 @@ export default async function ArticlePage({ params }: Params) {
 
                 {/* สินค้าที่อาจเป็นประโยชน์ */}
                 {relatedProducts.length > 0 && (
-                  <div className="mt-12 rounded-2xl bg-mist p-6">
+                  <div className="mt-12 rounded-2xl bg-mist p-6" data-rec-section>
+                    <RecommendationTracker placement="article" />
                     <h2 className="font-display text-2xl font-bold text-ink">
                       สินค้าที่อาจเป็นประโยชน์
                     </h2>
                     <p className="mt-2 text-[15px] text-stone">
                       หากคุณยังไม่รู้จะเริ่มหาอุปกรณ์หรือปัจจัยการผลิตที่เกี่ยวข้องยังไง สินค้าด้านล่างนี้อาจช่วยให้คุณไม่ต้องเสียเวลาหาใหม่
                     </p>
-                    <div className="mt-5 grid gap-4 sm:grid-cols-3">
-                      {relatedProducts.map((p) => (
-                        <ProductCard key={p.id} product={p} compact />
+                    <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+                      {relatedProducts.map((rec, index) => (
+                        <ProductCard
+                          key={rec.product.id}
+                          product={rec.product}
+                          compact
+                          displayName={productCardName(rec.product)}
+                          reason={rec.reason}
+                          recommendation={{ type: rec.type, position: index + 1 }}
+                        />
                       ))}
                     </div>
                   </div>

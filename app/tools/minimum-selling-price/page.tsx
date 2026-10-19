@@ -35,7 +35,7 @@ export default function Page() {
       <MinimumSellingPrice
         affiliateRecommendations={
           <AffiliateRecommendations
-            tags={["เครื่องชั่ง", "บรรจุภัณฑ์", "เครื่องซีล", "สติกเกอร์ฉลาก", "ตะกร้า", "เครื่องพิมพ์ฉลาก"]}
+            context="minimum-selling-price"
             heading="อุปกรณ์ที่เกี่ยวข้อง"
           />
         }

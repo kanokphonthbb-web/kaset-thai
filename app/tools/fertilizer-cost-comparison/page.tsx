@@ -162,7 +162,7 @@ export default function Page() {
         </section>
       </div>
 
-      <AffiliateRecommendations tags={["ปุ๋ย", "เครื่องชั่ง"]} heading="อุปกรณ์ที่เกี่ยวข้อง" />
+      <AffiliateRecommendations context="fertilizer-cost-comparison" heading="อุปกรณ์ที่เกี่ยวข้อง" />
     </ToolShell>
   );
 }

@@ -165,7 +165,7 @@ export default function Page() {
       </div>
 
       <AffiliateRecommendations
-        tags={["เมล็ดพันธุ์", "ปุ๋ย", "ถุงเพาะชำ", "สปริงเกลอร์"]}
+        context="crop-yield-calculator"
         heading="อุปกรณ์ที่เกี่ยวข้อง"
       />
     </ToolShell>

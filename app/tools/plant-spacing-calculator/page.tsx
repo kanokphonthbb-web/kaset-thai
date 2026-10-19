@@ -117,7 +117,7 @@ export default function Page() {
         </div>
       </div>
 
-      <AffiliateRecommendations tags={["เมล็ดพันธุ์", "กล้าไม้"]} heading="อุปกรณ์ที่เกี่ยวข้อง" />
+      <AffiliateRecommendations context="plant-spacing-calculator" heading="อุปกรณ์ที่เกี่ยวข้อง" />
     </ToolShell>
   );
 }

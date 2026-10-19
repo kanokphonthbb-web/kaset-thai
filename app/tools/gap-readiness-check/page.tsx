@@ -50,7 +50,7 @@ export default function Page() {
       <GapReadinessCheck
         affiliateRecommendations={
           <AffiliateRecommendations
-            tags={["สมุดบันทึก", "ถุงมือ", "กล่องเก็บ", "ป้าย", "ทำความสะอาด", "น้ำยาฆ่าเชื้อ", "เครื่องชั่ง"]}
+            context="gap-readiness-check"
             heading="อุปกรณ์ที่อาจต้องเตรียม"
           />
         }

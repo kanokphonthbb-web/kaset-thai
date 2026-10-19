@@ -117,7 +117,7 @@ export default function Page() {
       </div>
 
       <AffiliateRecommendations
-        tags={["ระบบน้ำ", "สปริงเกอร์", "ปั๊มน้ำ"]}
+        context="irrigation-calculator"
         heading="อุปกรณ์ที่เกี่ยวข้อง"
       />
     </ToolShell>

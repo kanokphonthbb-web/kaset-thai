@@ -5,6 +5,8 @@ import CategoryCard from "@/components/CategoryCard";
 import ToolCard from "@/components/ToolCard";
 import ArticleCard from "@/components/ArticleCard";
 import ProductCard from "@/components/ProductCard";
+import RecommendationTracker from "@/components/RecommendationTracker";
+import { HOME_CONTEXT, productCardName, recommendProducts } from "@/lib/productRelevance";
 import SectionHeader from "@/components/SectionHeader";
 import { CATEGORIES, TOOLS, ARTICLES } from "@/lib/data";
 import { getAllProducts, isProductIndexable } from "@/lib/products";
@@ -62,27 +64,8 @@ async function getPublishedCount() {
 async function getFeaturedProducts() {
   try {
     const products = (await getAllProducts()).filter(isProductIndexable);
-    // สลับหมวดเพื่อให้ตัวอย่างสินค้าบนหน้าแรกดูหลากหลาย ไม่กระจุกอยู่หมวดเดียว
-    const byCategory = new Map<string, typeof products>();
-    for (const p of products) {
-      const key = p.category || "other";
-      if (!byCategory.has(key)) byCategory.set(key, []);
-      byCategory.get(key)!.push(p);
-    }
-    const featured: typeof products = [];
-    let round = 0;
-    while (featured.length < 8) {
-      let addedAny = false;
-      for (const list of byCategory.values()) {
-        if (list[round]) {
-          featured.push(list[round]);
-          addedAny = true;
-          if (featured.length >= 8) break;
-        }
-      }
-      if (!addedAny) break;
-      round++;
-    }
+    // อุปกรณ์เกษตรที่ใช้ได้กว้าง หนึ่งชิ้นต่อประเภท (ไม่สุ่มจากหมวดบทความ)
+    const featured = recommendProducts(products, HOME_CONTEXT, { max: 8, perType: 1 });
     return { featured, total: products.length };
   } catch {
     return { featured: [], total: 0 };
@@ -172,6 +155,7 @@ export default async function HomePage() {
         {/* Products — soft mist band, deliberately distinct from the linen Tools band right after it */}
         {featuredProducts.length > 0 && (
           <section id="products" className="scroll-mt-24 bg-mist py-20">
+            <RecommendationTracker placement="home" />
             <div className="container-x">
               <SectionHeader
                 eyebrow="เลือกสรรมาให้"
@@ -183,8 +167,14 @@ export default async function HomePage() {
                 }
               />
               <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {featuredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                {featuredProducts.map((rec, index) => (
+                  <ProductCard
+                    key={rec.product.id}
+                    product={rec.product}
+                    displayName={productCardName(rec.product)}
+                    reason={rec.reason}
+                    recommendation={{ type: rec.type, position: index + 1 }}
+                  />
                 ))}
               </div>
               <div className="mt-10 text-center">

@@ -178,7 +178,7 @@ export default function Page() {
       </div>
 
       <AffiliateRecommendations
-        tags={["สมุดบันทึก", "บัญชีฟาร์ม", "เครื่องชั่ง", "ปุ๋ย"]}
+        context="farm-income-calculator"
         heading="อุปกรณ์ที่เกี่ยวข้อง"
       />
     </ToolShell>

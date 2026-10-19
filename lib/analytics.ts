@@ -1,12 +1,14 @@
 // ─────────────────────────────────────────────────────────────
-// Analytics helper — pushes structured events onto window.dataLayer
-// (same dataLayer initialized by components/Analytics.tsx via GTM).
-// Safe no-op outside the browser or when GTM isn't configured.
+// Analytics helper. When GA4 gtag.js is loaded (components/Analytics.tsx with
+// NEXT_PUBLIC_GA_ID) events go through gtag('event', ...) so GA4 receives them;
+// otherwise a plain object is pushed onto window.dataLayer for GTM.
+// Safe no-op outside the browser or when nothing is configured.
 // ─────────────────────────────────────────────────────────────
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
@@ -22,6 +24,10 @@ export const TOOL_EVENTS = {
   related_tool_click: "related_tool_click",
   affiliate_impression: "affiliate_impression",
   affiliate_click: "affiliate_click",
+  tool_result_view: "tool_result_view",
+  affiliate_product_impression: "affiliate_product_impression",
+  affiliate_product_click: "affiliate_product_click",
+  recommended_product_click: "recommended_product_click",
 } as const;
 
 export type ToolEvent = (typeof TOOL_EVENTS)[keyof typeof TOOL_EVENTS];
@@ -35,9 +41,37 @@ export function track(
 ): void {
   try {
     if (typeof window === "undefined") return;
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event, ...params });
+    send(event, params);
+    // Every tool already reports tool_result once per calculation; mirror it as
+    // tool_result_view so result views are counted without touching each tool.
+    if (event === TOOL_EVENTS.tool_result) {
+      send(TOOL_EVENTS.tool_result_view, {
+        tool_name: typeof params?.tool === "string" ? params.tool : undefined,
+        page_path: window.location.pathname,
+      });
+    }
   } catch {
     // never throw from analytics
   }
+}
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+
+function send(event: string, params?: Record<string, string | number | boolean | undefined>): void {
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag === "function") {
+    window.gtag("event", event, params ?? {});
+  } else if (GA_ID) {
+    // gtag.js not initialised yet (afterInteractive): queue the call the same
+    // way the official gtag() stub does, so gtag.js replays it once loaded.
+    queueGtag("event", event, params ?? {});
+  } else {
+    window.dataLayer.push({ event, ...params });
+  }
+}
+
+function queueGtag(..._args: unknown[]): void {
+  // gtag.js only replays Arguments objects, not plain arrays.
+  // eslint-disable-next-line prefer-rest-params
+  window.dataLayer!.push(arguments);
 }

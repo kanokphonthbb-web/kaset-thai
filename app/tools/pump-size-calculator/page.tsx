@@ -170,7 +170,7 @@ export default function Page() {
       </div>
 
       <AffiliateRecommendations
-        tags={["ปั๊มน้ำ", "ระบบน้ำ", "ท่อ"]}
+        context="pump-size-calculator"
         heading="อุปกรณ์ที่เกี่ยวข้อง"
       />
     </ToolShell>
