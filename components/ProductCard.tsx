@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import ProductImage from "@/components/ProductImage";
 
 // Structural subset — deliberately excludes the outbound link field so this
 // component works with any trimmed product shape (e.g. the browse/search list,
@@ -42,7 +42,7 @@ export default function ProductCard({
     >
       {/* Product photo — object-contain so photos on white backgrounds don't get cropped */}
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-mist">
-        <Image
+        <ProductImage
           src={product.imageUrl}
           alt={title}
           fill

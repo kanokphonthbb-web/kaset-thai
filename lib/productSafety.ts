@@ -24,6 +24,7 @@ export function getProductSafetyStatus(entry: { slug: string | null; name: strin
   const listed = ALLOWLIST[entry.slug];
   if (listed?.status === "do-not-show") return "do-not-show";
   if (listed?.status === "verified") return "verified";
+  if (listed?.status === "needs-registration-check") return "needs-registration-check";
 
   if (CLEARLY_UNRELATED_PRODUCT_RE.test(entry.name)) return "do-not-show";
   if (CLEARLY_SAFE_EQUIPMENT_RE.test(entry.name)) return "verified";

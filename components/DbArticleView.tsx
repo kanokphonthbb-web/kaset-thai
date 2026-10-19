@@ -3,14 +3,15 @@ import Image from "next/image";
 import type { Prisma } from "@prisma/client";
 import Header from "./Header";
 import Footer from "./Footer";
-import ProductCard from "./ProductCard";
+import RecommendationCard, { AFFILIATE_DISCLOSURE } from "./RecommendationCard";
 import RecommendationTracker from "./RecommendationTracker";
 import {
   articleContext,
-  classifyProduct,
+  articleRecommendations,
+  curatedRecommendation,
   isNonFarmProduct,
-  productCardName,
-  recommendProducts,
+  parseArticleProductPicks,
+  type Recommendation,
 } from "@/lib/productRelevance";
 import { tocFromHtml, stripInlineFaqSection } from "@/lib/blocks";
 import { SITE_URL } from "@/lib/site";
@@ -177,47 +178,41 @@ export default async function DbArticleView({ post }: { post: DbPost }) {
 
   // สินค้าเพื่อการเกษตรที่อาจเกี่ยวข้องกับบทความนี้ — ใช้ชุดที่เตรียมไว้ล่วงหน้า
   // (Article.productsJson, join ผ่าน articleNo) ถ้ามี ไม่งั้น fallback ไปที่ระบบจับคู่คำสำคัญทั่วไป
-  let curatedShopeeIds: string[] = [];
+  // Admin picks live in the same field: plain IDs are shown first, "-<id>"
+  // removes a product from the automatic matches for this article.
+  let picks = parseArticleProductPicks([]);
   try {
-    curatedShopeeIds = JSON.parse(post.productsJson || "[]");
+    picks = parseArticleProductPicks(JSON.parse(post.productsJson || "[]"));
   } catch {
-    curatedShopeeIds = [];
+    // keep defaults
   }
 
-  let related: { product: Product; type: string; reason?: string }[];
+  let related: Recommendation[];
   let linkedContent: string;
+  const topicContext = articleContext(
+    `${post.title} ${post.focusKeyword ?? ""} ${post.subcategory ?? ""}`,
+  );
 
-  if (curatedShopeeIds.length > 0) {
+  if (picks.include.length > 0) {
     // Hand-picked per article; only drop listings that are never farm products.
-    const curated = (await getProductsByShopeeIds(curatedShopeeIds)).filter(
+    const curated = (await getProductsByShopeeIds(picks.include)).filter(
       (p) => isProductIndexable(p) && !isNonFarmProduct(p),
     );
     linkedContent = injectProductLinks(content, curated, curated.length);
-    related = curated.map((p) => {
-      const classified = classifyProduct(p);
-      return { product: p, type: classified?.type ?? "curated", reason: classified?.rule.reason };
-    });
+    related = curated.slice(0, 4).map(curatedRecommendation);
     // Top up with rule-based matches on the article topic (never random fill).
-    const context = related.length < 3 ? articleContext(`${post.title} ${post.focusKeyword ?? ""}`) : null;
-    if (context) {
+    if (related.length < 3) {
       const products = (await getAllProducts()).filter(isProductIndexable);
-      const extra = recommendProducts(products, context, {
-        max: 3 - related.length,
-        perType: 1,
-        excludeIds: related.map((r) => r.product.id),
-      });
-      related = [...related, ...extra];
+      related = [
+        ...related,
+        ...articleRecommendations(products, topicContext, { exclude: picks.exclude, already: related }),
+      ];
     }
   } else {
     const products = (await getAllProducts()).filter(isProductIndexable);
     linkedContent = injectProductLinks(content, products, 3);
-
-    // Rule-based match on the article topic; no category top-up, so the block
-    // is hidden when nothing genuinely fits.
-    const context = articleContext(
-      `${post.title} ${post.focusKeyword ?? ""} ${post.subcategory ?? ""}`,
-    );
-    related = context ? recommendProducts(products, context, { max: 3, perType: 1 }) : [];
+    // Rule-based match on the article topic; hidden when fewer than two fit.
+    related = articleRecommendations(products, topicContext, { exclude: picks.exclude });
   }
 
   const relatedArticles = await relatedArticlesPromise;
@@ -412,18 +407,12 @@ export default async function DbArticleView({ post }: { post: DbPost }) {
                     <p className="mt-2 text-[15px] text-stone">
                       หากคุณยังไม่รู้จะเริ่มหาอุปกรณ์หรือปัจจัยการผลิตที่เกี่ยวข้องยังไง สินค้าด้านล่างนี้อาจช่วยให้คุณไม่ต้องเสียเวลาหาใหม่
                     </p>
-                    <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+                    <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
                       {related.map((rec, index) => (
-                        <ProductCard
-                          key={rec.product.id}
-                          product={rec.product}
-                          compact
-                          displayName={productCardName(rec.product)}
-                          reason={rec.reason}
-                          recommendation={{ type: rec.type, position: index + 1 }}
-                        />
+                        <RecommendationCard key={rec.product.id} rec={rec} position={index + 1} />
                       ))}
                     </div>
+                    <p className="mt-4 text-xs text-stone">{AFFILIATE_DISCLOSURE}</p>
                   </div>
                 )}
 

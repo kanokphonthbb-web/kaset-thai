@@ -49,8 +49,18 @@ export default async function EditArticlePage({
         articleType: post.articleType ?? "howto",
         categoryId: post.categoryId ?? "",
         status: post.status,
+        productPicks: productPicksText(post.productsJson),
       }}
       categories={categories.map((c) => ({ id: c.id, name: c.name }))}
     />
   );
+}
+
+function productPicksText(raw: string): string {
+  try {
+    const value = JSON.parse(raw || "[]");
+    return Array.isArray(value) ? value.map(String).join(" ") : "";
+  } catch {
+    return "";
+  }
 }

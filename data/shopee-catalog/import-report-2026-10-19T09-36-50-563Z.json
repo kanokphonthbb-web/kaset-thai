@@ -1,0 +1,243 @@
+{
+  "catalog": "data/shopee-catalog/catalog-2026-10-19.json",
+  "mode": "live",
+  "ranAt": "2026-10-19T09:36:50.567Z",
+  "totalInFile": 412,
+  "counts": {
+    "created": 402,
+    "updated": 10,
+    "unchanged": 0,
+    "duplicateInFile": 0,
+    "skippedInvalid": 0
+  },
+  "problems": [
+    {
+      "product_id": "25479140673",
+      "title": "ก้าวเกษตร 100cc = 1 ขวด ฉีดได้ 10ไร่ + ก้าวเกษตร 100cc = 1 ขวด ฉีดได้ 10ไร่ (ก้าวเกษตร 100cc= 2ขวด)",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "50915782939",
+      "title": "(1 กระสอบ 50กิโลกรัม) ปุ๋ยสูตร 16-8-8หัววัว 16-8-8รถเกษตร 16-8-8ซุปเปอร์ท้อป 15-3-3รถเกษตร",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "4042776890",
+      "title": "[คิมเกษตรเงินล้าน] ชุดเกษตรเงินล้าน บำรุง กำจัดแมลง กำจัดโรคพืช เกษตรเงินล้าน ปลอดสารพิษ ของแท้",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "7516946625",
+      "title": "น้ำส้มควันไม้ตรามิตรเกษตร สูตรพิเศษไม่มีน้ำมันดิน น้ำส้มควันไม้ น้ำส้มคัวนไม้ใช้ได้ทั้งด้านเกษตรและปศุสัตว์",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "40253218974",
+      "title": "เกษตรก้าวหน้า โปรโมชั่น 1 ฟรี 1 ราคาพิเศษ สารกำจัดวัชพืช เกษตรก้าวหน้า+ อินทรีย์ชีวภาพ กำจัดหญ้าแบบปลอดภัย",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "40253218974",
+      "title": "เกษตรก้าวหน้า โปรโมชั่น 1 ฟรี 1 ราคาพิเศษ สารกำจัดวัชพืช เกษตรก้าวหน้า+ อินทรีย์ชีวภาพ กำจัดหญ้าแบบปลอดภัย",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "53318959542",
+      "title": "บูชเกษตร RTS บูชเหล็กชุบซิงค์ ยาว 3\" ทนทาน สำหรับงานเกษตร เครื่องจักร ขนาดรู 3/4\"-2-1/4\"",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "26809819234",
+      "title": "โปร ซื้อ2แถม2 จุลินทรีย์รักเกษตร BIO SOIL รักเกษตร ย่อยฟาง ตอซัง ย่อยข้าวดีด",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "26809819234",
+      "title": "โปร ซื้อ2แถม2 จุลินทรีย์รักเกษตร BIO SOIL รักเกษตร ย่อยฟาง ตอซัง ย่อยข้าวดีด",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "40074745716",
+      "title": "ปั๊มน้ำเสีย ปั๊มน้ำขนาดเล็ก ปั๊มถังบำบัดน้ำเสีย ปั๊มปุ๋ยฟาร์ม ปั๊มตัดตะกอน ปั๊มน้ำเสียแบบจุ่มใต้น้ำ ปั๊มแบบดูดเอง",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "25501457130",
+      "title": "ปุ๋ยเกร็ด ปุ๋ยเกล็ด ปุ๋ยทางใบ ฮอร์โมนปุ๋ยน้ำ ปุ๋ยกิฟฟารีน ปุ๋ยโกรแม็กซ์ ปุ๋ยน้ำทางใบ ปุ๋ยน้ำ ปุ๋ย ปุ๋ยทางใบ ฮอร์โมนทางใบ",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "56615136966",
+      "title": "ปุ๋ยเกล็ดชาลีเฟรท ปุ๋ยชาลีเฟรท ปุ๋ยทางใบ ปุ๋ยเกล็ด ปุ๋ยสะสมอาหาร ปุ๋ยเร่งใบ ปุ๋ยเร่งดอก ปุ๋ยเร่งผล ปุ๋ยเร่งสี แม่ปุ๋ย",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "7877142531",
+      "title": "ปุ๋ยแบ่งขาย 300 กรัม ปุ๋ย16-16-16 / ปุ๋ย46-0-0 / ปุ๋ย8-24-24 / ปุ๋ย15-15-15 / ปุ๋ย25-7-7 / ปุ๋ย15-0-0 / ปุ๋ย13-13-21",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "29709242961",
+      "title": "ปุ๋ยแบ่งขาย 1 กิโลกรัม ปุ๋ย16-16-16 / ปุ๋ย46-0-0 / ปุ๋ย8-24-24 / ปุ๋ย15-15-15 / ปุ๋ย25-7-7 / ปุ๋ย15-0-0 / ปุ๋ย13-13-21",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "9807282744",
+      "title": "ปุ๋ย 8-24-24 ขนาด 1 กิโล ปุ๋ยยาร่า ปุ๋ยเร่งดอก ติดผล ปุ๋ยบำรุงดอก ปุ๋ยเร่งดอกไม้ ปุ๋ยเร่งผลดก ปุ๋ยยามีร่า ปุ๋ยยารา",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "25394986358",
+      "title": "ปุ๋ยแบ่งขาย สูตรยอดนิยม ปุ๋ย16-16-16 / ปุ๋ย46-0-0 / ปุ๋ย8-24-24 / ปุ๋ย15-15-15 / ปุ๋ย25-7-7 / ปุ๋ย21-0-0 / ปุ๋ย13-13-21",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "7744717558",
+      "title": "ปุ๋ยยาร่า สูตร 8-24-24 ขนาด 1 กิโล ปุ๋ยเร่งดอก ปุ๋ยบำรุงดอก ปุ๋ยเร่งดอกไม้ ปุ๋ยเร่งผลดก ปุ๋ยยามีร่า ปุ๋ยยารา ปุ๋ย",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "53461589428",
+      "title": "ถุงตักแบ่ง1กก. ปุ๋ยดวงตะวันเพชร แม่ปุ๋ย ปุ๋ยเกล็ด ปุ๋ยระบบน้ำ ปุ๋ยละลายน้ำ ปุ๋ย3ระบบ ปุ๋ยไฮโดรโปรนิก ปุ๋ยดอกไม้",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "18886663227",
+      "title": "ปุ๋ยปรับสภาพดิน ปุ๋ยทุเรียน ปุ๋ยพืชผัก ปุ๋ยแม็กซัล ปุ๋ยปรับปรุงดิน ปุ๋ยกระถาง ปุ๋ยถาดเพาะ mag sul 1 kg ปุ๋ยกิฟฟารีน",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "3889196839",
+      "title": "ปุ๋ย ab ปุ๋ยเอบี ปุ๋ยเอบีผักสลัด ปุ๋ยเอบีผง ปุ๋ย ab ปุ๋ย ab ผักสลัด ปุ๋ย ab แห้ง ปุ๋ย ab 1 ลิตร พร้อมคลิปสอนการผสม",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "19645564055",
+      "title": "ปุ๋ยสายเขียว ปุ๋ยกัญชา ปุ๋ยกระท่อม ปุ๋ยกัญชง ปุ๋ยละลายช้า ปุ๋ยบำรุงต้น ปุ๋ยบำรุงใบ ปุ๋ยเร่งดอก",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "13052419892",
+      "title": "ปุ๋ยฟิวส์โก้ 0-0-60 ขนาด กิโล ปุ๋ยฟิวโก้ ปุ๋ยเกล็ด ปุ๋ยเกล็ดทางใบ ปุ๋ยใส่ข้าว ปุ๋ยเพิ่มแป้ง ปุ๋ยชาลีเฟรท ปุ๋ยชาลี",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "27756185655",
+      "title": "ปุ๋ยกิฟฟารีน ปุ๋ยเกล็ดกิฟฟารีน ปุ๋ยเร่งโต ปุ๋ยทางใบ ปุ๋ยทุเรียน ปุ๋ยเปิดตาดอก ปุ๋ยบำรุงใบ ลดต้นทุน เพิ่มผลผลิต ปุ๋ย",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "22368581047",
+      "title": "ปุ๋ยข้าว แตกกอ 20 วัน ปุ๋ยกิฟฟารีน ปุ๋ยทางใบ ข้าวเร่งแตกกอ ข้าวแตกกอดี ปุ๋ย ข้าว ปุ๋ยฉีดข้าว ปุ๋ยทางใบปุ๋ยข้า ปุ๋ยเกล็ด",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "57765044957",
+      "title": "รวมปุ๋ยเกล็ดชาลีเฟรช (ขนาด 1กก) ชาลีเฟรท ปุ๋ยทางใบ ปุ๋ยเกล็ด ปุ๋ยสะสมอาหาร ปุ๋ยเร่งใบ ปุ๋ยเร่งดอก ปุ๋ยเร่งผล ปุ๋ยเร่งสี",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "54968265764",
+      "title": "ปุ๋ยละลายน้ำ ปุ๋ย 20-20-20+TE 300 กรัม ปุ๋ยเร่งดอก ปุ๋ยเร่งผล ปุ๋ยฉีดทางใบ ปุ๋ยโดรน ปุ๋ยปลูกผัก ปุ๋ยนาข้าว",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "24650121042",
+      "title": "(14 เม็ด) ปุ๋ยบัว ปุ๋ยไม้น้ำ ปุ๋ยดอกบัว ปุ๋ยสำหรับดอกบัว ปุ๋ยบัว ปุ๋ยเร่งดอก ปุ๋ยเร่งต้น",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "4623272984",
+      "title": "ถังพ่นยา vsk กระบอกพ่นยา พ่นน้ำ พ่นปุ๋ย พ่นน้ำยา กระบอกฉีดน้ำ รดน้ำต้นไม้ ที่พ่น น้ำ ที่ฉีดน้ำ ถังพ่น กระบอกพ่น",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "10336707154",
+      "title": "กระบอกพ่นยา 2 ลิตร ถังพ่นยา ฉีดพ่นน้ำ ฉีดพ่นปุ๋ยน้ำ ฉีดพ่นฮอร์โมน ฉีดพ่นแอลกออฮอล์ ( ถังพ่นใหญ่ แรงอัดดี ฉีดพ่นได้นาน )",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "25144863180",
+      "title": "✨จำหน่ายตรงจากโรงงาน✨หัวฉีดยาพ่นแรงดันสูง ปืนฉีดน้ำเกษตร หัวทองเหลือง ทนทาน พ่นยา พ่นปุ๋ย พ่นสวน พ่นผลไม้ พ่นฆ่าเชื้อ",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "43879289136",
+      "title": "🔥อัพเกรด👍ถังพ่นน้ำ 3L กระบอกฉีดน้ำ ถังพ่นยา ถังฉีดยา พ่นโฟ กระบอกพ่นยา ถังพ่นปุ๋ย พ่นแอลกอฮอล์ ขวดพ่นยา เครืองพ่นยา",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "29720155210",
+      "title": "[แถมฟรีถุงมือ] Deli ถังพ่นปุ๋ย กระบอกฉีดยา พ่นยาฆ่า ฉีดพ่นยาฆ่าเชื้อ 3-10 ลิตร งอได้ 360องศา Sprayer",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "27926742636",
+      "title": "ถ้วยใส่น้ำใส่อาหารไก่ ถ้วยน้ำไก่ ถ้วยอาหารไก่ ถ้วยแขวนสุ่มไก่ ถ้วยน้ำเกาะสุ่มไก่ ถ้วยเกาะสุ่มไก่กรงไก่และกรงนก ขนาดเล็ก",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "29806701100",
+      "title": "เครื่องวัดดิน วัดค่าดิน เครื่องวัด ph ดิน วัดแร่ธาตุในดิน วัดค่าปุ๋ย npk วัดความเป็นกรดด่าง คุณภาพดิน 2in1",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "24908972104",
+      "title": "เครื่องวัดดินปุ๋ย เครื่องมือวัดดิน ความชื้น อุณหภูมิดิน การวัดดิน การวิเคราะห์ดิน",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "11665771260",
+      "title": "เครื่องวัดดิน กรดด่าง ดินเค็มเปรี้ยว Soil PH02. Soil PH 4 in 1 ปากกาวัดดินวัดปุ๋ย วัดค่าแสง ความชื้น อุณหภูมิสวนเพาะปลูก",
+      "problem": "safety_needs-registration-check",
+      "detail": "imported active; existing safety policy decides whether it is listed/indexed"
+    },
+    {
+      "product_id": "28615721952",
+      "title": "พร้อมส่ง!! สายดูดน้ำมัน กาลักน้ำ สายเติมน้ำมัน หัวดูดน้ำ สายถ่ายน้ำตู้ปลา กาลักน้ำ จัดส่งด่วน",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "26217332213",
+      "title": "💥แท้ ส่งด่วน💥 PROMINENT สายจ่าย PE tube ขนาด 8x5 mm. สายจ่ายสารเคมี อุปกรณ์เเสริม อะไหล่ สายน้ำยาเคมี สายปล่อยน้ำยา",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    }
+  ]
+}

@@ -18,6 +18,7 @@
 //  - Source data is never modified; display names are derived at render time.
 // ─────────────────────────────────────────────────────────────
 import type { Product } from "@/lib/products";
+import { productDisplayTitleOverride } from "@/lib/productDisplayTitles";
 
 export type ProductTypeId =
   | "seed"
@@ -29,6 +30,14 @@ export type ProductTypeId =
   | "sprinkler"
   | "pipe-fitting"
   | "pump"
+  | "submersible-pump"
+  | "hand-pump"
+  | "water-hose"
+  | "growing-media"
+  | "grass-cutter"
+  | "pruning-tool"
+  | "flood-barrier"
+  | "flood-bag"
   | "solar"
   | "water-timer"
   | "sprayer"
@@ -71,11 +80,28 @@ type ProductTypeRule = {
   exclude?: RegExp;
   /** Type is specific to a crop/animal; require a shared subject with the context. */
   subjectSpecific?: boolean;
+  /** Generic points to check on the listing before buying; never product claims. */
+  checkBeforeBuy?: readonly string[];
 };
 
 // Order matters: the first matching rule is the product's primary type, so the
 // more specific rules sit above the broader ones they overlap with.
 const TYPE_RULES: readonly ProductTypeRule[] = [
+  {
+    id: "flood-barrier",
+    label: "ถุงกั้นน้ำท่วม",
+    reason: "วางกั้นแนวประตูหรือทางน้ำเข้าเพื่อชะลอน้ำเข้าบ้าน โรงเก็บ หรือคอกสัตว์",
+    include: /ถุงทราย|กระสอบทราย|ไม่ต้องใส่ทราย|ไม่จ[ำํ]เป็นต้องใส่ทราย|ปราศจากทราย|ขยาย(?:ตัว)?(?:ได้เอง|อัตโนมัติ)|ดูดซับน้ำ|แผงกั้นน้ำ|กั้นน้ำท่วม|อุปสรรค|flood\s*barrier|barrier/iu,
+    checkBeforeBuy: ["ขนาดถุงและจำนวนที่ต้องใช้ตามความกว้างประตูหรือแนวที่จะกั้น", "เวลาแช่น้ำก่อนใช้และใช้ซ้ำได้หรือไม่ตามที่ร้านระบุ", "ความสูงหลังขยายตัวเทียบกับระดับน้ำที่คาดไว้"],
+  },
+  {
+    id: "flood-bag",
+    label: "ถุงใหญ่เก็บของหนีน้ำ",
+    reason: "ใช้ห่อหรือคลุมของใหญ่ เช่น ที่นอน ตู้ หรือรถจักรยานยนต์ ระหว่างย้ายของหนีน้ำ",
+    include: /(?:ถุง|ผ้าคลุม).*(?:มอไซ|มอเตอ|ตู้เย็น|ตู้|เตียง|ที่นอน|โซฟา|คลุมของ|ใบใหญ่)|ถุงหนีน้ำ|jumbo\s*plastic\s*bag/iu,
+    exclude: /ผัก|ผลไม้|ซิป/u,
+    checkBeforeBuy: ["ขนาดถุงเทียบกับของที่จะใส่ (ฟุตของเตียง ขนาดตู้ หรือรถ)", "ความหนาของพลาสติกตามที่ร้านระบุ", "จำนวนใบต่อแพ็ก"],
+  },
   {
     id: "drone-part",
     label: "อะไหล่โดรนเกษตร",
@@ -133,7 +159,7 @@ const TYPE_RULES: readonly ProductTypeRule[] = [
     id: "feeder",
     label: "รางอาหารสัตว์",
     reason: "ช่วยให้สัตว์กินอาหารเป็นที่ ลดอาหารหกเรี่ยราด",
-    include: /รางอาหาร|ถังอาหาร(?:ไก่|สัตว์|นก|เป็ด)|ที่ให้อาหาร|กระบะอาหาร|ถาดอาหาร(?:ไก่|สัตว์)/u,
+    include: /รางอาหาร|ถ้วย(?:ใส่)?อาหาร|ถ้วย(?:ใส่)?น้ำ.*ไก่|ถังอาหาร(?:ไก่|สัตว์|นก|เป็ด)|ที่ให้อาหาร|กระบะอาหาร|ถาดอาหาร(?:ไก่|สัตว์)/u,
     exclude: /สุนัข|แมว|หมา|สัตว์เลี้ยง|แฮมสเตอร์/u,
   },
   {
@@ -168,13 +194,16 @@ const TYPE_RULES: readonly ProductTypeRule[] = [
     id: "aeration",
     label: "ปั๊มลม/ให้อากาศในบ่อ",
     reason: "เพิ่มออกซิเจนในบ่อหรือถังเลี้ยงสัตว์น้ำ",
-    include: /ปั๊มลม|ปั้มลม|ปั๊มออกซิเจน|ปั้มออกซิเจน|หัวทราย|เครื่องตีน้ำ|ใบพัดตีน้ำ|ให้อากาศ/u,
+    checkBeforeBuy: ["กำลังลมหรือขนาดบ่อ/ถังที่รองรับตามที่ร้านระบุ", "ใช้ไฟบ้าน แบตเตอรี่สำรอง หรือไฟ DC", "จำนวนหัวทรายหรือสายลมที่ให้มา"],
+    include: /ปั๊มลม|ปั้มลม|ปั๊มออกซิเจน|ปั้มออกซิเจน|ปั๊มเพิ่มออกซิเจน|เพิ่มออกซิเจน|ออกซิเจนตู้ปลา|ออกซิเจนบ่อ|หัวทราย|เครื่องตีน้ำ|ใบพัดตีน้ำ|ให้อากาศ/u,
   },
   {
     id: "water-test",
     label: "ชุดตรวจคุณภาพน้ำ",
     reason: "ใช้ตรวจค่าน้ำเบื้องต้นก่อนปรับการจัดการบ่อหรือสารละลาย",
+    checkBeforeBuy: ["ค่าที่วัดได้ (pH TDS EC ออกซิเจน) ตรงกับที่ต้องการติดตาม", "ต้องคาลิเบรตหรือเปลี่ยนน้ำยาบ่อยแค่ไหน"],
     include: /ชุดตรวจ(?:น้ำ|คุณภาพน้ำ|แอมโมเนีย|ไนไตรท์|ออกซิเจน)|ชุดทดสอบ(?:น้ำ|แอมโมเนีย)|แถบทดสอบ|ชุดแถบ|tds|ec\s*meter|ปากกาวัด|เครื่องวัด(?:ค่า)?\s*(?:ph|พีเอช).*น้ำ/iu,
+    exclude: /วัดดิน|เครื่องวัดดิน|ดิน\s*ec|ec\s*ดิน|soil/iu,
   },
   {
     id: "pond",
@@ -194,12 +223,14 @@ const TYPE_RULES: readonly ProductTypeRule[] = [
     id: "soil-meter",
     label: "เครื่องวัดดิน",
     reason: "ใช้ตรวจความชื้นหรือค่า pH ดินเบื้องต้นก่อนตัดสินใจใส่ปุ๋ยหรือรดน้ำ",
-    include: /เครื่องวัด(?:ดิน|ค่าดิน|ความชื้นดิน|ค่า\s*ph\s*ดิน|ph|พีเอช)|วัดค่า\s*ph|soil\s*(?:meter|tester)|ph\s*meter|เซ็นเซอร์ความชื้นดิน/iu,
+    checkBeforeBuy: ["วัดค่าอะไรได้บ้าง (pH ความชื้น แสง) ตามที่ร้านระบุ", "ใช้ถ่านหรือไม่ต้องใช้ไฟ", "ค่าที่ได้เป็นค่าประมาณ ควรเทียบกับผลตรวจดินจากหน่วยงานเมื่อต้องตัดสินใจใหญ่"],
+    include: /เครื่องวัด(?:ดิน|ค่าดิน|ความชื้นดิน|ค่า\s*ph\s*ดิน|ph|พีเอช|คุณภาพดิน)|วัด(?:ค่า)?ดิน|ph\s*tester|วัดค่า\s*ph|soil\s*(?:meter|tester)|ph\s*meter|เซ็นเซอร์ความชื้นดิน/iu,
   },
   {
     id: "water-timer",
     label: "ตัวตั้งเวลารดน้ำ",
     reason: "ตั้งรอบเปิด-ปิดน้ำอัตโนมัติ ลดการลืมรดน้ำ",
+    checkBeforeBuy: ["ขนาดเกลียวหรือข้อต่อเข้ากับก๊อก/ท่อที่มี", "ใช้ถ่าน ไฟบ้าน หรือโซลาร์", "แรงดันน้ำขั้นต่ำที่วาล์วต้องการ"],
     include: /ตั้งเวลารดน้ำ|ตั้งเวลา(?:เปิด|ปิด)?น้ำ|ไทม์เมอร์รดน้ำ|timer.*(?:รดน้ำ|water)|วาล์วตั้งเวลา/iu,
   },
   {
@@ -207,43 +238,74 @@ const TYPE_RULES: readonly ProductTypeRule[] = [
     label: "อุปกรณ์น้ำหยด",
     reason: "ส่งน้ำตรงโคนต้น ประหยัดน้ำกว่าการรดทั่วแปลง",
     include: /น้ำหยด|หัวหยด|เทปน้ำหยด|ท่อหยด|dripper|drip/iu,
+    exclude: /เมล็ด|น้ำปลา|เครื่องสำอาง|ดรอปเปอร์/u,
+    checkBeforeBuy: ["ขนาดท่อเมนและข้อต่อ (มม./นิ้ว) ให้เข้ากับระบบเดิม", "อัตราน้ำต่อหัวหรือระยะห่างรูหยด", "ควรมีกรองน้ำก่อนเข้าระบบ เพราะรูหยดอุดตันง่าย"],
   },
   {
     id: "sprinkler",
     label: "สปริงเกลอร์/หัวพ่นหมอก",
     reason: "กระจายน้ำเป็นวงหรือละอองสำหรับแปลงผัก สนาม และโรงเรือน",
+    checkBeforeBuy: ["ขนาดเกลียวหรือท่อที่ต่อ", "รัศมีกระจายน้ำและแรงดันที่ต้องใช้", "จำนวนหัวที่ปั๊มเดิมจ่ายน้ำได้พร้อมกัน"],
     include: /สปริงเกลอร์|สปริงเกอร์|สปริงเกิล|หัวพ่นหมอก|พ่นหมอก|มินิสปริง|sprinkler/iu,
   },
   {
     id: "solar",
     label: "อุปกรณ์โซลาร์เซลล์",
     reason: "ใช้ไฟจากแสงอาทิตย์กับปั๊มหรืออุปกรณ์ในแปลงที่ไฟฟ้าเข้าไม่ถึง",
-    include: /โซล่าเซลล์|โซลาร์เซลล์|โซล่าร์|แผงโซล|solar/iu,
+    checkBeforeBuy: ["วัตต์ของปั๊มเทียบกับวัตต์แผงที่ต้องใช้", "แรงดันไฟ DC (12V/24V/48V…) ให้ตรงกันทั้งชุด", "ส่งสูงและปริมาณน้ำต่อชั่วโมงตามที่ร้านระบุ", "มีกล่องควบคุมหรือแผงมาในชุดหรือไม่"],
+    include: /โซล่าเซลล์|โซลาร์เซลล์|โซล่าร์|โซลาร์|แผงโซล|solar|พลังงานแสงอาทิตย์/iu,
     exclude: /ไฟถนน|โคมไฟ|ไฟสนาม|ไฟประดับ/u,
+  },
+  {
+    id: "hand-pump",
+    label: "ปั๊มมือ/อะไหล่ปั๊มชัก",
+    reason: "ใช้สูบน้ำบ่อตื้นด้วยแรงคน หรือเปลี่ยนอะไหล่ปั๊มชักเดิมที่สึก",
+    include: /ปั๊มชัก|ปั้มชัก|ปั๊มมือ|ปั้มมือ|ปั๊มบ่อด้วยตนเอง|ปั๊มโยก|ปั้มโยก/u,
+    checkBeforeBuy: ["รุ่นหรือขนาดปั๊มชักเดิม เพื่อให้อะไหล่ใส่ได้", "ความลึกน้ำในบ่อที่ปั๊มมือดูดถึงตามที่ร้านระบุ"],
+  },
+  {
+    id: "submersible-pump",
+    label: "ปั๊มจุ่ม/ไดโว่",
+    reason: "จุ่มลงน้ำเพื่อสูบระบายน้ำขังหรือสูบน้ำจากบ่อขึ้นมาใช้",
+    include: /ปั๊มจุ่ม|ปั้มจุ่ม|ไดโว่|ปั๊มแช่|ปั้มแช่|ซับเมิร์ส|ซับเมอร์ส|submersible|ปั๊มน้ำท่วม|ปั๊มระบายน้ำ|ปั๊มน้ำเสีย|ปั๊มดูดโคลน/iu,
+    checkBeforeBuy: ["ขนาดท่อออก (นิ้ว) ให้ตรงกับสายที่จะต่อ", "วัตต์และไฟที่ใช้ (220V หรือ DC)", "ใช้กับน้ำสะอาดหรือน้ำมีตะกอน/โคลนได้", "ส่งสูงสูงสุดและปริมาณน้ำต่อชั่วโมงตามที่ร้านระบุ"],
   },
   {
     id: "pump",
     label: "ปั๊มน้ำ",
     reason: "สูบน้ำเข้าระบบรดน้ำหรือย้ายน้ำระหว่างบ่อ",
-    include: /ปั๊มน้ำ|ปั้มน้ำ|ปั๊มจุ่ม|ปั้มจุ่ม|ไดโว่|ปั๊มแช่|ปั๊มหอยโข่ง|ซับเมิร์ส|submersible/iu,
-  },
-  {
-    id: "pipe-fitting",
-    label: "ท่อและข้อต่อระบบน้ำ",
-    reason: "ใช้ต่อแนวท่อเมนและท่อแยกของระบบน้ำในแปลง",
-    include: /ท่อ\s*pe|ท่อพีอี|ท่อ\s*pvc|ท่อพีวีซี|ข้อต่อ|วาล์ว|สายยาง|ท่อเกษตร|ท่อ\s*ldpe|มินิวาล์ว|บอลวาล์ว|กรองน้ำเกษตร|กรองเกษตร|ไส้กรองตะแกรง/iu,
+    include: /ปั๊มน้ำ|ปั้มน้ำ|ปั๊มหอยโข่ง|ปั้มหอยโข่ง|ปั๊มเจ็ท|ปั๊มอัตโนมัติ|ปั๊มสารละลาย|ปั๊มบาดาล|ปั๊มเพิ่มแรงดัน|ปั๊มไดอะแฟรม|ปั๊มชนเครื่อง|ปั๊มเครื่องยนต์/iu,
+    exclude: /เครื่องพ่นยา|พ่นยาเกษตร|ถังพ่นยา|ซีลปั๊ม|เพลาปั๊ม|คอนโทรลปั๊ม|ตัวควบคุมปั๊ม/u,
+    checkBeforeBuy: ["ขนาดท่อดูด/ท่อส่ง (นิ้ว)", "วัตต์หรือแรงม้า และไฟที่ใช้", "ระยะดูดลึกและส่งสูงเทียบกับจุดที่จะใช้", "ใช้กับน้ำสะอาดหรือน้ำมีตะกอนได้"],
   },
   {
     id: "sprayer",
     label: "เครื่องพ่น/ถังพ่น",
     reason: "ใช้พ่นปุ๋ยน้ำหรือสารตามฉลากให้ทั่วทรงพุ่ม",
-    include: /เครื่องพ่น|ถังพ่น|ถังฉีด|หัวฉีดพ่น|หัวพ่นยา|ฟ็อกกี้|ฟอกกี้|foggy|sprayer|พ่นยาแบต/iu,
+    include: /เครื่องพ่น|ถังพ่น|ถังฉีด|หัวฉีดพ่น|หัวพ่นยา|หัวฉีดยา|ท่อพ่นยา|สายฉีดยา|สายพ่นยา|ก้านพ่นยา|ด้ามพ่นยา|กระบอกพ่นยา|สายฉีดพ่น|พ่นละออง|เครื่องหว่าน|ฟ็อกกี้|ฟอกกี้|foggy|sprayer|พ่นยาแบต/iu,
     exclude: /สายชาร์จ|ที่ชาร์จ/u,
+    checkBeforeBuy: ["ความจุถังและน้ำหนักเมื่อเติมเต็มสำหรับสะพาย", "ระบบแรงดัน: โยกมือ แบตเตอรี่ หรือเครื่องยนต์", "หัวฉีดและก้านพ่นที่ให้มา และหาอะไหล่ได้หรือไม่", "ใส่ถุงมือ หน้ากาก และอ่านฉลากสารทุกครั้งที่พ่น"],
+  },
+  {
+    id: "water-hose",
+    label: "สายยาง/สายส่งน้ำ",
+    reason: "ใช้ส่งน้ำจากปั๊มหรือก๊อกไปยังแปลง หรือต่อปั๊มระบายน้ำออกนอกพื้นที่",
+    include: /สายส่งน้ำ|สายผ้าใบ|สายผ้าร่ม|สายดูด(?:น้ำ)?|สายพีวีซี|สาย\s*pvc|สายยาง|ม้วนสาย|สายน้ำ(?:\s|$|เกษตร)|ท่อส่งน้ำ|ท่ออ่อน|สายรดน้ำ|ท่อ\s*pe.*ม้วน/iu,
+    exclude: /น้ำมัน|กาลักน้ำ|ฉีดยา|พ่นยา|สะพาย|ชาร์จ/u,
+    checkBeforeBuy: ["ขนาดเส้นผ่านศูนย์กลาง (นิ้ว/มม.) ให้ตรงกับปากปั๊มหรือข้อต่อ", "ความยาวต่อม้วน", "รับแรงดันได้แค่ไหน และใช้ดูดหรือใช้ส่งน้ำ"],
+  },
+  {
+    id: "pipe-fitting",
+    label: "ท่อและข้อต่อระบบน้ำ",
+    reason: "ใช้ต่อแนวท่อเมนและท่อแยกของระบบน้ำในแปลง",
+    checkBeforeBuy: ["ขนาดท่อ (มม./นิ้ว) และชนิดท่อ PE หรือ PVC ให้ตรงกัน", "แบบสวมอัด เกลียว หรือทากาว"],
+    include: /ท่อ\s*pe|ท่อพีอี|ท่อ\s*pvc|ท่อพีวีซี|ข้อต่อ|ต่อตรง|วาล์ว|ท่อเกษตร|ท่อ\s*ldpe|มินิวาล์ว|บอลวาล์ว|กรองน้ำเกษตร|กรองเกษตร|ไส้กรองตะแกรง/iu,
   },
   {
     id: "greenhouse-cover",
     label: "วัสดุโรงเรือนปลูกพืช",
     reason: "ใช้คลุมหรือพรางแสงโรงเรือนและกันแมลงเข้าแปลง",
+    checkBeforeBuy: ["เปอร์เซ็นต์พรางแสงหรือขนาดตาข่าย (mesh) ให้เหมาะกับพืช", "ความกว้าง x ความยาวต่อม้วนเทียบกับโครงโรงเรือน"],
     include: /ซาแรน|สแลน|พลาสติกคลุมโรงเรือน|พลาสติกโรงเรือน|มุ้งกันแมลง|ตาข่ายกันแมลง|ผ้าพรางแสง|โรงเรือนปลูก|โรงเรือนสำเร็จรูป|กรีนเฮาส์|greenhouse/iu,
   },
   {
@@ -273,16 +335,42 @@ const TYPE_RULES: readonly ProductTypeRule[] = [
     exclude: /แฟชั่น|สุภาพสตรี|ผู้หญิง/u,
   },
   {
+    id: "grass-cutter",
+    label: "เครื่องตัดหญ้า/อะไหล่",
+    reason: "ใช้ตัดหญ้าและวัชพืชระหว่างแถวปลูกหรือรอบแปลง",
+    include: /ตัดหญ้า|ใบบังหญ้า|lawn\s*mower|เล็มหญ้า|ใบมีดวงเดือน/iu,
+    exclude: /กรรไกร/u,
+    checkBeforeBuy: ["รุ่นเครื่องและขนาดแกน/เกลียวที่อะไหล่ใส่ได้", "ใบมีดหรือเอ็นเหมาะกับหญ้าอ่อนหรือวัชพืชแข็ง", "สวมแว่นและรองเท้าหุ้มส้นขณะตัด"],
+  },
+  {
+    id: "pruning-tool",
+    label: "กรรไกร/เลื่อยตัดแต่งกิ่ง",
+    reason: "ใช้ตัดแต่งกิ่ง ทรงพุ่ม และเก็บผลไม้",
+    include: /กรรไกรตัดกิ่ง|กรรไกรแต่งกิ่ง|กรรไกรตัดแต่ง|เลื่อยตัดกิ่ง|เลื่อยกิ่ง|ตัดแต่งกิ่ง|คีมตัดกิ่ง|กรรไกร(?:ตัด|แต่ง|ทำสวน|ทําสวน|เก็บผลไม้|สวน|ดอกไม้|ไม้ผล)|pruning/iu,
+    exclude: /ปกเสื้อ|โรงสี|ทำคลอด|ทําคลอด|ตัดเหล็ก|สังกะสี/u,
+    checkBeforeBuy: ["ขนาดกิ่งที่ตัดได้ (มม.) ตามที่ร้านระบุ", "ด้ามสั้นหรือด้ามยาวตามความสูงของต้น", "เช็ดใบมีดหลังใช้ เพื่อลดการแพร่เชื้อระหว่างต้น"],
+  },
+  {
+    id: "growing-media",
+    label: "ดินปลูก/วัสดุปลูก",
+    reason: "ดินผสมพร้อมใช้สำหรับปลูกลงกระถาง ถุง หรือกระบะ",
+    include: /ดินปลูก|ดินพร้อมปลูก|ดินผสม|ดินแคคตัส|ดินหมัก|ดินถุง|ดินปรุง|วัสดุปลูก|ดิน\s*420|ดินใบก้ามปู/u,
+    exclude: /เครื่องวัด|วัดดิน/u,
+    checkBeforeBuy: ["เหมาะกับพืชแบบไหน (ไม้อวบน้ำ ผัก ไม้ดอก)", "น้ำหนักหรือปริมาตรต่อถุง", "ส่วนผสมหลักตามที่ร้านระบุ และมีปุ๋ยผสมอยู่แล้วหรือไม่"],
+  },
+  {
     id: "seedling-supply",
     label: "อุปกรณ์เพาะกล้า",
     reason: "ใช้เพาะเมล็ดและอนุบาลกล้าก่อนย้ายลงแปลง",
-    include: /ถาดเพาะ|ถุงเพาะ|ถุงดำ|กระถาง|พีทมอส|พีชมอส|วัสดุเพาะ|ขุยมะพร้าว|กาบมะพร้าว|แกลบ|ดินเพาะ|เพอร์ไลท์|เวอร์มิคูไลท์/u,
+    checkBeforeBuy: ["จำนวนหลุมหรือขนาดถาด/ถุงต่อแพ็ก", "เนื้อพลาสติกใช้ซ้ำได้หรือใช้ครั้งเดียว"],
+    include: /ถาดเพาะ|ถาดปลูก|ถาดไดโซะ|เพาะต้นอ่อน|ถุงเพาะ|ถุงดำ|กระถาง|พีทมอส|พีชมอส|วัสดุเพาะ|ขุยมะพร้าว|กาบมะพร้าว|แกลบ|ดินเพาะ|เพอร์ไลท์|เวอร์มิคูไลท์/u,
   },
   {
     id: "hand-tool",
     label: "เครื่องมือทำสวน",
     reason: "เครื่องมือมือสำหรับเตรียมดิน พรวน ตัดแต่ง และเก็บเกี่ยว",
-    include: /จอบ|เสียม|พลั่ว|ช้อนพรวน|ส้อมพรวน|พรวนดิน|กรรไกรตัดกิ่ง|กรรไกรแต่งกิ่ง|เลื่อยตัดกิ่ง|คราด|มีดตัดยาง|มีดกรีด|ถุงมือ(?:ทำสวน|ทำงาน|เกษตร)?|กรรไกร(?:ตัด|แต่ง|ทำสวน|ทําสวน|เก็บผลไม้)|ที่สอยผลไม้|สอยผลไม้|เคียว|ตัดแต่งกิ่ง|มีดตัดผลไม้|มีดตัดกล้วย/u,
+    checkBeforeBuy: ["วัสดุใบมีดและด้ามตามที่ร้านระบุ", "ขนาดและน้ำหนักเหมาะกับงานและแรงมือ"],
+    include: /จอบ|เสียม|พลั่ว|คันขุด|ช้อนพรวน|ส้อมพรวน|พรวนดิน|กรรไกรตัดกิ่ง|กรรไกรแต่งกิ่ง|เลื่อยตัดกิ่ง|คราด|มีดตัดยาง|มีดกรีด|ถุงมือ(?:ทำสวน|ทำงาน|เกษตร)?|กรรไกร(?:ตัด|แต่ง|ทำสวน|ทําสวน|เก็บผลไม้)|ที่สอยผลไม้|สอยผลไม้|เคียว|ตัดแต่งกิ่ง|มีดตัดผลไม้|มีดตัดกล้วย/u,
     exclude: /ปกเสื้อ|โรงสี|ทำคลอด|ทําคลอด/u,
   },
   {
@@ -308,16 +396,18 @@ const TYPE_RULES: readonly ProductTypeRule[] = [
     id: "fertilizer",
     label: "ปุ๋ย/ธาตุอาหารพืช",
     reason: "ปัจจัยการผลิตด้านธาตุอาหาร ตรวจสูตรและอัตราใช้บนฉลากก่อนซื้อ",
+    checkBeforeBuy: ["สูตรหรือธาตุอาหารบนฉลากตรงกับระยะของพืช", "เลขทะเบียนปุ๋ยบนฉลาก", "อัตราใช้ตามฉลาก ไม่ใส่เกิน"],
     include: /ปุ๋ย|ฮิวมิค|ฮิวมิก|แม่ปุ๋ย|ธาตุอาหาร|มูลไส้เดือน|ขี้ไส้เดือน|มูลวัว|ขี้วัว|โดโลไมท์|ปูนขาว|ยิปซัม|ร็อคฟอสเฟต/u,
-    exclude: /ข้าวสาร|ข้าวหอมมะลิออ|ปลูกเอง\s*บรรจุ/u,
+    exclude: /ข้าวสาร|ข้าวหอมมะลิออ|ปลูกเอง\s*บรรจุ|ตะกร้าใส่ปุ๋ย|กระปุกใส่ปุ๋ย|ที่ใส่ปุ๋ย|อุปกรณ์ปลูก|เครื่องหยอด/u,
     subjectSpecific: true,
   },
   {
     id: "seed",
     label: "เมล็ดพันธุ์/ต้นพันธุ์",
     reason: "เมล็ดหรือต้นพันธุ์ของพืชที่กำลังวางแผนปลูก ตรวจวันบรรจุและอัตรางอกบนซอง",
+    checkBeforeBuy: ["ชื่อพันธุ์และฤดูปลูกที่เหมาะ", "วันบรรจุหรือวันหมดอายุบนซอง", "จำนวนเมล็ดหรือน้ำหนักต่อซอง"],
     include: /เมล็ดพันธุ์|เมล็ด|ต้นพันธุ์|กิ่งพันธุ์|กิ่งตอน|กิ่งทาบ|ทาบกิ่ง|ชำกิ่ง|ต้นกล้า|หน่อพันธุ์|เหง้าพันธุ์|ท่อนพันธุ์|หัวพันธุ์|ลูกเพาะ|พันธุ์/u,
-    exclude: /ไข่เชื้อ|ลูกไก่|ลูกปลา|ลูกกุ้ง|พ่อแม่พันธุ์|ลูกสุกร|ลูกหมู|ลูกเป็ด/u,
+    exclude: /ถาด|กระถาง|ไดโซะ|เครื่องพ่น|ไข่เชื้อ|ลูกไก่|ลูกปลา|ลูกกุ้ง|พ่อแม่พันธุ์|ลูกสุกร|ลูกหมู|ลูกเป็ด/u,
     subjectSpecific: true,
   },
   {
@@ -350,7 +440,8 @@ const SUBJECTS: readonly string[] = [
   "กบ", "หอยขม", "หอยโข่ง", "หอย", "ปูนา", "ปูม้า", "จิ้งหรีด", "ผึ้ง", "ไส้เดือน",
 ];
 
-const FALSE_SUBJECT_WORDS = /ปลาย|ไมโคร|ข้าวของ|กบฏ|หอยทาก|ผักบุ้งจีนใบไผ่/gu;
+// "บลู" so "ปลูกบลูเบอร์รี่" does not read as "กบ".
+const FALSE_SUBJECT_WORDS = /ปลาย|ไมโคร|ข้าวของ|กบฏ|หอยทาก|ผักบุ้งจีนใบไผ่|บลู/gu;
 
 const ANIMAL_KEYS = new Set([
   "ไก่", "เป็ด", "ห่าน", "นกกระทา", "หมู", "วัว", "แพะ", "แกะ", "ควาย", "ปลา", "กุ้ง", "กบ", "หอย",
@@ -422,11 +513,12 @@ export type RecommendationContext = {
 };
 
 const FARM_BUSINESS: ProductTypeId[] = ["account-book", "produce-scale", "planner-board", "plot-label"];
-const WATER: ProductTypeId[] = ["drip", "sprinkler", "pipe-fitting", "pump", "water-timer", "solar"];
+const WATER: ProductTypeId[] = ["drip", "sprinkler", "pipe-fitting", "water-hose", "pump", "water-timer", "solar"];
+const FLOOD: ProductTypeId[] = ["submersible-pump", "water-hose", "flood-barrier", "flood-bag"];
 const POULTRY: ProductTypeId[] = ["feeder", "drinker", "egg-handling", "animal-housing", "animal-feed", "farm-sanitation", "produce-scale"];
 const LIVESTOCK: ProductTypeId[] = ["feeder", "drinker", "animal-feed", "animal-housing", "farm-sanitation", "produce-scale"];
-const AQUA: ProductTypeId[] = ["aeration", "water-test", "pond", "fishing-gear", "animal-feed", "pump", "produce-scale"];
-const PLANTING: ProductTypeId[] = ["seed", "seedling-supply", "fertilizer", "plot-label", "hand-tool", "drip", "mulch", "soil-meter"];
+const AQUA: ProductTypeId[] = ["aeration", "water-test", "pond", "fishing-gear", "animal-feed", "submersible-pump", "produce-scale"];
+const PLANTING: ProductTypeId[] = ["seed", "seedling-supply", "growing-media", "fertilizer", "plot-label", "hand-tool", "drip", "mulch", "soil-meter"];
 
 /**
  * Tool slug (or placement key) → context. Keys match app/tools/<slug>.
@@ -437,7 +529,7 @@ const PLANTING: ProductTypeId[] = ["seed", "seedling-supply", "fertilizer", "plo
  */
 export const TOOL_CONTEXTS: Readonly<Record<string, RecommendationContext>> = {
   "farm-record": { types: ["account-book", "plot-label", "produce-scale", "planner-board"] },
-  "plant-cost": { types: ["seedling-supply", "measuring-tool", "drip", "account-book"] },
+  "plant-cost": { types: ["seedling-supply", "growing-media", "measuring-tool", "drip", "account-book"] },
   "animal-cost": { types: ["feeder", "drinker", "produce-scale", "account-book"] },
   "farm-break-even-calculator": { types: FARM_BUSINESS },
   "farm-income-calculator": { types: FARM_BUSINESS },
@@ -449,12 +541,12 @@ export const TOOL_CONTEXTS: Readonly<Record<string, RecommendationContext>> = {
   "fertilizer-calculator": { types: ["produce-scale", "soil-meter", "sprayer"] },
   "fertilizer-cost-comparison": { types: ["produce-scale", "soil-meter", "sprayer"] },
   "irrigation-calculator": { types: WATER },
-  "pump-size-calculator": { types: ["pump", "pipe-fitting", "solar", "drip", "sprinkler"] },
-  "solar-pump-calculator": { types: ["solar", "pump", "pipe-fitting", "water-timer"] },
+  "pump-size-calculator": { types: ["pump", "submersible-pump", "pipe-fitting", "water-hose", "solar", "drip", "sprinkler"] },
+  "solar-pump-calculator": { types: ["solar", "pump", "pipe-fitting", "water-hose", "water-timer"] },
   "land-area-converter": { types: ["measuring-tool", "plot-label"] },
   "plant-spacing-calculator": { types: ["measuring-tool", "plot-label", "seedling-supply", "drip"] },
   "seed-rate-calculator": { types: ["seedling-supply", "produce-scale", "measuring-tool"] },
-  "gap-readiness-check": { types: ["account-book", "plot-label", "farm-sanitation", "hand-tool", "produce-scale"] },
+  "gap-readiness-check": { types: ["account-book", "plot-label", "farm-sanitation", "hand-tool", "pruning-tool", "produce-scale"] },
   "farm-planner:plants": { types: PLANTING },
   "farm-planner:animals": { types: LIVESTOCK },
   "farm-planner:fishery": { types: AQUA },
@@ -464,24 +556,34 @@ export const TOOL_CONTEXTS: Readonly<Record<string, RecommendationContext>> = {
 
 // Homepage showcase: broadly useful equipment, one card per type.
 export const HOME_CONTEXT: RecommendationContext = {
-  types: ["drip", "sprinkler", "sprayer", "seedling-supply", "produce-scale", "hand-tool", "feeder", "aeration", "soil-meter", "account-book"],
+  types: ["drip", "sprinkler", "sprayer", "seedling-supply", "pruning-tool", "produce-scale", "hand-tool", "feeder", "aeration", "soil-meter", "account-book"],
 };
 
 // Article topic signals → product types. Checked against title + focus keyword
 // + subcategory; every matching rule contributes, earlier matches rank higher.
 const TOPIC_RULES: ReadonlyArray<{ test: RegExp; types: readonly ProductTypeId[] }> = [
+  { test: /น้ำท่วม|ระบายน้ำ|น้ำขัง|น้ำหลาก|อุทกภัย|หนีน้ำ/u, types: FLOOD },
   { test: /ไก่ไข่|ไข่ไก่|นกกระทา|เป็ดไข่/u, types: POULTRY },
   { test: /ไก่(?!ไข่)|เป็ด|ห่าน/u, types: ["feeder", "drinker", "animal-housing", "animal-feed", "farm-sanitation"] },
   { test: /หมู|สุกร|วัว|โค(?:เนื้อ|นม|ขุน)|แพะ|แกะ|กระบือ|ควาย|ปศุสัตว์/u, types: LIVESTOCK },
-  { test: /กุ้ง|ปลา|กบ|หอย|ปู(?:นา|ม้า|ทะเล)|บ่อ(?!ย)|ประมง|สัตว์น้ำ/u, types: AQUA },
+  { test: /กุ้ง|ปลา|กบ|หอย|ปู(?:นา|ม้า|ทะเล)|บ่อ(?!ย|ไส้เดือน)|ประมง|สัตว์น้ำ/u, types: AQUA },
+  // Specific water topics first so the article's own product type leads.
+  { test: /โซลาร์|โซล่า/u, types: ["solar", "pump", "submersible-pump", "water-hose"] },
+  { test: /ปั๊ม|ปั้ม|สูบน้ำ/u, types: ["pump", "submersible-pump", "water-hose", "pipe-fitting"] },
+  { test: /ตั้งเวลา|ไทม์เมอร์|timer|รดน้ำอัตโนมัติ|วาล์ว.*อัตโนมัติ/iu, types: ["water-timer", "sprinkler", "drip", "pipe-fitting"] },
+  { test: /สปริงเกลอร์|สปริงเกอร์|มินิสปริง/u, types: ["sprinkler", "pipe-fitting", "water-timer", "pump"] },
   { test: /น้ำหยด|สปริงเกลอร์|พ่นหมอก|ระบบน้ำ|ระบบรดน้ำ|รดน้ำ|ชลประทาน|ท่อ\s*pe|ปั๊ม|ปั้ม|บาดาล/iu, types: WATER },
-  { test: /โซลาร์|โซล่า/u, types: ["solar", "pump", "water-timer"] },
+  { test: /ภัยแล้ง|สูบน้ำ|ดึงน้ำ|น้ำบาดาล|บ่อบาดาล/u, types: ["pump", "submersible-pump", "water-hose", "hand-pump"] },
   { test: /โรงเรือน(?!ไก่|สัตว์|หมู|สุกร)|กรีนเฮาส์|ซาแรน|สแลน|มุ้งกันแมลง/u, types: ["greenhouse-cover", "drip", "sprinkler", "water-timer", "hydroponic", "pest-trap"] },
   { test: /ไฮโดร|ปลูกผักไร้ดิน/u, types: ["hydroponic", "water-test", "seedling-supply"] },
   { test: /โดรน/u, types: ["drone-part", "sprayer"] },
   { test: /พ่นยา|พ่นปุ๋ย|ฉีดพ่น|พ่นทางใบ|เครื่องพ่น|ถังพ่น|พ่นสาร/u, types: ["sprayer", "farm-ppe", "fertilizer"] },
+  { test: /ดินปลูก|วัสดุปลูก|ปลูกในกระถาง|ปลูกลงกระถาง|ไม้กระถาง|ปลูกผักในถุง|แคคตัส|ไม้อวบน้ำ/u, types: ["growing-media", "seedling-supply"] },
   { test: /ปุ๋ย|ธาตุอาหาร|ดิน|ค่า\s*ph|พีเอช/iu, types: ["soil-meter", "fertilizer", "hand-tool", "mulch"] },
-  { test: /วัชพืช|คลุมดิน/u, types: ["mulch", "hand-tool", "farm-ppe"] },
+  { test: /ตัดแต่งกิ่ง|ตัดกิ่ง|แต่งกิ่ง|ทรงพุ่ม|ตัดแต่งทรง|เก็บเกี่ยวผลไม้/u, types: ["pruning-tool", "hand-tool"] },
+  { test: /ตัดหญ้า|กำจัดวัชพืช|วัชพืช/u, types: ["grass-cutter", "mulch", "hand-tool", "farm-ppe"] },
+  { test: /คลุมดิน/u, types: ["mulch", "hand-tool"] },
+  { test: /หว่านปุ๋ย|หว่านเมล็ด|นาหว่าน/u, types: ["sprayer"] },
   { test: /เพาะกล้า|เพาะเมล็ด|ปลูก|เมล็ดพันธุ์|กิ่งพันธุ์/u, types: PLANTING },
   { test: /เห็ด/u, types: ["mushroom-spawn", "sprinkler", "water-timer"] },
   { test: /บัญชี|รายรับ|รายจ่าย|ต้นทุน|กำไร|จุดคุ้มทุน|บันทึก/u, types: FARM_BUSINESS },
@@ -509,6 +611,7 @@ export type Recommendation = {
   type: ProductTypeId;
   typeLabel: string;
   reason: string;
+  checkBeforeBuy: readonly string[];
   score: number;
 };
 
@@ -556,6 +659,7 @@ export function recommendProducts(
       type: classified.type,
       typeLabel: classified.rule.label,
       reason: classified.rule.reason,
+      checkBeforeBuy: classified.rule.checkBeforeBuy ?? [],
       score,
     });
   });
@@ -596,7 +700,12 @@ const CARD_NAME_MAX = 60;
  * bracketed promo text and sales filler, drops repeated words, and cuts at a
  * word boundary. The stored product name is not changed.
  */
-export function productCardName(product: Pick<Product, "name">, maxLength = CARD_NAME_MAX): string {
+export function productCardName(
+  product: Pick<Product, "name"> & { shopeeId?: string | null },
+  maxLength = CARD_NAME_MAX,
+): string {
+  const override = productDisplayTitleOverride(product);
+  if (override) return override;
   const cleaned = product.name
     .replace(/[\p{Extended_Pictographic}️​]/gu, " ")
     .replace(/[\[(【][^\])】]*(?:ซื้อ|แถม|เเถม|ลด|ส่ง|โปร|ราคา)[^\])】]*[\])】]/giu, " ")
@@ -640,4 +749,65 @@ function cutAtWordBoundary(text: string, limit: number): string {
   let cut = limit;
   while (cut > 0 && /\p{M}/u.test(text[cut] ?? "")) cut -= 1;
   return text.slice(0, cut);
+}
+
+// ─── Article placement ───────────────────────────────────────
+
+/**
+ * Per-article product picks set by an admin. Entries are Shopee product IDs;
+ * a leading "-" excludes that product from the automatic matches instead.
+ * Example: ["40157757589", "-25576750371"].
+ */
+export function parseArticleProductPicks(raw: unknown): { include: string[]; exclude: Set<string> } {
+  const include: string[] = [];
+  const exclude = new Set<string>();
+  if (!Array.isArray(raw)) return { include, exclude };
+  for (const entry of raw) {
+    const value = String(entry ?? "").trim();
+    if (/^-\d+$/.test(value)) exclude.add(value.slice(1));
+    else if (/^\d+$/.test(value) && !include.includes(value)) include.push(value);
+  }
+  return { include, exclude };
+}
+
+/** Recommendation shape for a product an admin picked by hand. */
+export function curatedRecommendation(product: Product): Recommendation {
+  const classified = classifyProduct(product);
+  return {
+    product,
+    type: classified?.type ?? ("curated" as ProductTypeId),
+    typeLabel: classified?.rule.label ?? "",
+    reason: classified?.rule.reason ?? "",
+    checkBeforeBuy: classified?.rule.checkBeforeBuy ?? [],
+    score: 0,
+  };
+}
+
+export const ARTICLE_RECS_MIN = 2;
+export const ARTICLE_RECS_MAX = 4;
+
+/**
+ * Rule-based products for an article: 2–4 items, one per product type first,
+ * two per type only when the topic has a single fitting type. Returns [] when
+ * fewer than two products genuinely fit, so the block is hidden instead of
+ * padded. Excluded Shopee IDs and already-shown products are skipped.
+ */
+export function articleRecommendations(
+  products: readonly Product[],
+  context: RecommendationContext | null,
+  opts: { exclude?: ReadonlySet<string>; already?: readonly Recommendation[] } = {},
+): Recommendation[] {
+  const already = opts.already ?? [];
+  const room = ARTICLE_RECS_MAX - already.length;
+  if (!context || room <= 0) return [];
+  const pool = opts.exclude?.size
+    ? products.filter((p) => !p.shopeeId || !opts.exclude?.has(p.shopeeId))
+    : products;
+  const excludeIds = already.map((r) => r.product.id);
+  let recs = recommendProducts(pool, context, { max: room, perType: 1, excludeIds });
+  if (already.length + recs.length < ARTICLE_RECS_MIN) {
+    recs = recommendProducts(pool, context, { max: room, perType: 2, excludeIds });
+  }
+  if (already.length + recs.length < ARTICLE_RECS_MIN) return [];
+  return recs;
 }

@@ -13,6 +13,8 @@ import {
 } from "@/lib/productCanonical.mjs";
 import { getProductCategoryInfo } from "@/lib/productCategories";
 import { getProductSafetyStatus } from "@/lib/productSafety";
+import { productDisplayTitleOverride, isCatalogImportProduct } from "@/lib/productDisplayTitles";
+import { classifyProduct } from "@/lib/productRelevance";
 
 export type Product = {
   id: string;
@@ -244,6 +246,8 @@ function truncateAtWord(value: string, maxLength: number): string {
 }
 
 export function productDisplayName(product: Product): string {
+  const override = productDisplayTitleOverride(product);
+  if (override) return override;
   const cleanedName = compactText(product.name);
   const fallback = product.keywords.find((keyword) => keyword.trim()) ?? "สินค้าเพื่อการเกษตร";
   return truncateAtWord(cleanedName || fallback, 96);
@@ -306,6 +310,20 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 export function productBuyerChecklist(product: Product): string[] {
+  const general = generalBuyerChecklist(product);
+  // Catalog-import products also get the product-type checks (pipe size, watts,
+  // mesh %, …). These are things to verify on the listing, never product claims.
+  // Older product pages keep their checklist unchanged.
+  if (!isCatalogImportProduct(product)) return general;
+  const typeChecks = classifyProduct(product)?.rule.checkBeforeBuy ?? [];
+  if (typeChecks.length === 0) return general;
+  return [
+    ...typeChecks,
+    general[general.length - 1],
+  ];
+}
+
+function generalBuyerChecklist(product: Product): string[] {
   const topic = productPublicKeywords(product, 1)[0] || CATEGORY_LABELS[product.category] || "งานที่ต้องการ";
   const common = [
     `ตรวจชื่อ รุ่น ขนาด และจำนวนของสินค้าให้ตรงกับ ${topic} ก่อนชำระเงิน`,

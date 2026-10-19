@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import ProductImage from "@/components/ProductImage";
 import { notFound, permanentRedirect } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import AffiliateClickTracker from "@/components/AffiliateClickTracker";
+import { SHOPEE_CTA } from "@/components/RecommendationCard";
 import { classifyProduct } from "@/lib/productRelevance";
 import {
   getProductBySlug,
@@ -135,7 +136,7 @@ export default async function ProductDetailPage({ params }: Params) {
           <div className="container-x">
             <div className="grid gap-10 lg:grid-cols-[440px_1fr]">
               <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-mist">
-                <Image
+                <ProductImage
                   src={product.imageUrl}
                   alt={displayName}
                   fill
@@ -246,7 +247,7 @@ export default async function ProductDetailPage({ params }: Params) {
                       <a
                         key={alternative.slug}
                         href={alternative.affiliateLink}
-                        data-affiliate-product-id={alternative.id}
+                        data-affiliate-product-id={alternative.shopeeId ?? alternative.id}
                         data-affiliate-product-category={productTypeId}
                         data-affiliate-position={index + 1}
                         target="_blank"
@@ -255,7 +256,9 @@ export default async function ProductDetailPage({ params }: Params) {
                       >
                         {merchantAlternatives.length > 1
                           ? `ดูตัวเลือกที่ ${index + 1}${alternative.priceLabel ? ` · ${productPriceDisplay(alternative.priceLabel)}` : ""}`
-                          : "ดูสินค้า"}
+                          : alternative.priceLabel
+                            ? "ดูสินค้า"
+                            : SHOPEE_CTA}
                       </a>
                     ))}
                   </div>

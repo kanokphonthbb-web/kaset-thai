@@ -10,11 +10,19 @@ import { SITE_URL } from "@/lib/site";
 import { isArticleIndexable } from "@/lib/articleNoindex.mjs";
 import { prisma } from "@/lib/prisma";
 import DbArticleView from "@/components/DbArticleView";
-import ProductCard from "@/components/ProductCard";
+import RecommendationCard, { AFFILIATE_DISCLOSURE } from "@/components/RecommendationCard";
 import RecommendationTracker from "@/components/RecommendationTracker";
-import { articleContext, productCardName, recommendProducts } from "@/lib/productRelevance";
+import {
+  articleContext,
+  articleRecommendations,
+  curatedRecommendation,
+  isNonFarmProduct,
+  parseArticleProductPicks,
+} from "@/lib/productRelevance";
+import articleProductPicksRaw from "@/data/articleProductPicks.json";
 import {
   getAllProducts,
+  getProductsByShopeeIds,
   injectProductLinks,
   isProductIndexable,
   type Product,
@@ -154,9 +162,26 @@ export default async function ArticlePage({ params }: Params) {
 
   // Rule-based match on the article topic; hidden when nothing genuinely fits.
   const productContext = articleContext(`${article.title} ${content.shortAnswer ?? ""}`);
-  const relatedProducts = productContext
-    ? recommendProducts(products, productContext, { max: 3, perType: 1 })
+  // Per-article picks for code-defined articles: data/articleProductPicks.json,
+  // { "<slug>": ["<shopeeId>", "-<shopeeId to exclude>"] }.
+  const picks = parseArticleProductPicks(
+    (articleProductPicksRaw as Record<string, unknown>)[article.slug],
+  );
+  const curatedProducts = picks.include.length
+    ? (await getProductsByShopeeIds(picks.include))
+        .filter((p) => isProductIndexable(p) && !isNonFarmProduct(p))
+        .slice(0, 4)
+        .map(curatedRecommendation)
     : [];
+  const relatedProducts = [
+    ...curatedProducts,
+    ...(curatedProducts.length < 3
+      ? articleRecommendations(products, productContext, {
+          exclude: picks.exclude,
+          already: curatedProducts,
+        })
+      : []),
+  ];
   let paraIdx = 0;
 
   // @graph: Article + BreadcrumbList (+ FAQPage — built from the SAME faqs array
@@ -426,18 +451,12 @@ export default async function ArticlePage({ params }: Params) {
                     <p className="mt-2 text-[15px] text-stone">
                       หากคุณยังไม่รู้จะเริ่มหาอุปกรณ์หรือปัจจัยการผลิตที่เกี่ยวข้องยังไง สินค้าด้านล่างนี้อาจช่วยให้คุณไม่ต้องเสียเวลาหาใหม่
                     </p>
-                    <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+                    <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
                       {relatedProducts.map((rec, index) => (
-                        <ProductCard
-                          key={rec.product.id}
-                          product={rec.product}
-                          compact
-                          displayName={productCardName(rec.product)}
-                          reason={rec.reason}
-                          recommendation={{ type: rec.type, position: index + 1 }}
-                        />
+                        <RecommendationCard key={rec.product.id} rec={rec} position={index + 1} />
                       ))}
                     </div>
+                    <p className="mt-4 text-xs text-stone">{AFFILIATE_DISCLOSURE}</p>
                   </div>
                 )}
 

@@ -1,0 +1,342 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/",
+    "ms": 23,
+    "bytes": 216273,
+    "title": "เกษตรกรไทย | คลังความรู้เกษตรครบวงจร",
+    "description": "เกษตรกรไทย คลังความรู้เกษตรครบวงจร สำหรับปลูกพืช เลี้ยงสัตว์ ประมง เกษตรผสมผสาน ต้นทุนกำไร และตลาดเกษตร",
+    "robots": "index, follow",
+    "h1": [
+      "เกษตรกรไทย"
+    ],
+    "canonical": "https://kasettakonthai.com",
+    "ldTypes": [
+      "Organization",
+      "WebSite"
+    ],
+    "internalLinks": 82,
+    "productLinks": 8,
+    "scripts": 10
+  },
+  {
+    "path": "/products",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/products",
+    "ms": 2974,
+    "bytes": 142887,
+    "title": "สินค้าและอุปกรณ์การเกษตร | เกษตรกรไทย",
+    "description": "รวมสินค้าและอุปกรณ์การเกษตร พร้อมข้อมูลประโยชน์ วิธีใช้ วิธีเลือก และข้อควรระวัง ค้นหาและกรองตามหมวดความรู้ได้",
+    "robots": "index, follow",
+    "h1": [
+      "สินค้าและอุปกรณ์การเกษตร"
+    ],
+    "canonical": "https://kasettakonthai.com/products",
+    "ldTypes": [
+      "Organization",
+      "WebSite"
+    ],
+    "internalLinks": 72,
+    "productLinks": 24,
+    "scripts": 10
+  },
+  {
+    "path": "/tools/farm-record",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/tools/farm-record",
+    "ms": 9,
+    "bytes": 64014,
+    "title": "สมุดบันทึกฟาร์ม | เกษตรกรไทย",
+    "description": "จดบันทึกกิจกรรม รายรับ รายจ่าย การให้ปุ๋ย อาหารสัตว์ และผลผลิตของฟาร์มได้ฟรี ไม่ต้องสมัครสมาชิก ข้อมูลเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ส่งออกเป็น CSV ได้ทุกเมื่อ",
+    "robots": "index, follow",
+    "h1": [
+      "สมุดบันทึกฟาร์ม"
+    ],
+    "canonical": "https://kasettakonthai.com/tools/farm-record",
+    "ldTypes": [
+      "BreadcrumbList",
+      "Organization",
+      "WebApplication",
+      "WebPage",
+      "WebSite"
+    ],
+    "internalLinks": 42,
+    "productLinks": 4,
+    "scripts": 10
+  },
+  {
+    "path": "/tools/plant-cost",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/tools/plant-cost",
+    "ms": 5,
+    "bytes": 69959,
+    "title": "คำนวณต้นทุนปลูกพืช | เกษตรกรไทย",
+    "description": "เครื่องมือคำนวณต้นทุน กำไร และจุดคุ้มทุนของการปลูกพืชต่อไร่ สำหรับเกษตรกรไทย ใส่ค่าเมล็ดพันธุ์ ปุ๋ย แรงงาน แล้วรู้ผลทันที",
+    "robots": "index, follow",
+    "h1": [
+      "คำนวณต้นทุนปลูกพืช"
+    ],
+    "canonical": "https://kasettakonthai.com/tools/plant-cost",
+    "ldTypes": [
+      "BreadcrumbList",
+      "Organization",
+      "WebApplication",
+      "WebPage",
+      "WebSite"
+    ],
+    "internalLinks": 42,
+    "productLinks": 4,
+    "scripts": 10
+  },
+  {
+    "path": "/products/product-1",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/products/product-1",
+    "ms": 1839,
+    "bytes": 60314,
+    "title": "เมล็ดพันธุ์ข้าว ข้าวหอมมะลิ 105… | เกษตรกรไทย",
+    "description": "ข้อมูลเมล็ดพันธุ์ข้าว ข้าวหอมมะลิ 105…: เหตุผลที่ควรใช้, ประโยชน์, วิธีใช้, วิธีเลือกซื้อ, ข้อควรระวัง, บทความที่เกี่ยวข้อง…",
+    "robots": "index, follow",
+    "h1": [
+      "เมล็ดพันธุ์ข้าว ข้าวหอมมะลิ 105 ข้าวเหนียวดำ ข้าวญี่ปุ่น เพื่อการทดลองปลูก เพื่อการขยายพันธุ์"
+    ],
+    "canonical": "https://kasettakonthai.com/products/product-1",
+    "ldTypes": [
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "internalLinks": 45,
+    "productLinks": 0,
+    "scripts": 10
+  },
+  {
+    "path": "/articles/plants-how-to-grow-rice-jasmine",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/articles/plants-how-to-grow-rice-jasmine",
+    "ms": 8617,
+    "bytes": 114607,
+    "title": "วิธีปลูกข้าวหอมมะลิสำหรับมือใหม่: เตรียมดิน น้ำ ปุ๋ย ครบขั้นตอน | เกษตรกรไทย",
+    "description": "วิธีปลูกข้าวหอมมะลิสำหรับมือใหม่แบบทำตามได้จริง ตั้งแต่เลือกพื้นที่ เตรียมดิน เลือกพันธุ์ ขั้นตอนปลูก การให้น้ำ ใส่ปุ๋ย พร้อมตารางงาน 30/60/90 วันและข้อผิดพลาดที่ควรเลี่ยง",
+    "robots": null,
+    "h1": [
+      "วิธีปลูกข้าวหอมมะลิสำหรับมือใหม่: เตรียมดิน น้ำ ปุ๋ย และดูแลให้ได้ผลผลิต"
+    ],
+    "canonical": "https://kasettakonthai.com/articles/plants-how-to-grow-rice-jasmine",
+    "ldTypes": [
+      "Article",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "WebSite"
+    ],
+    "internalLinks": 55,
+    "productLinks": 4,
+    "scripts": 10
+  },
+  {
+    "path": "/articles/animals-cost-raise-beef-cattle",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/articles/animals-cost-raise-beef-cattle",
+    "ms": 9068,
+    "bytes": 117597,
+    "title": "ต้นทุนเลี้ยงวัวเนื้อ 2569: ค่าใช้จ่ายจริง จุดคุ้มทุน กำไร | เกษตรกรไทย",
+    "description": "สรุปต้นทุนเลี้ยงวัวเนื้อตั้งแต่ซื้อลูกวัวหย่านมจนถึงวันขาย พร้อมตารางต้นทุนเริ่มต้น ต้นทุนรายเดือน จุดคุ้มทุน และ 3 สถานการณ์ราคาตลาด ก่อนตัดสินใจลงทุนจริง",
+    "robots": null,
+    "h1": [
+      "ต้นทุนเลี้ยงวัวเนื้อ: ค่าโรงเรือน อาหาร ยา แรงงาน และจุดคุ้มทุน"
+    ],
+    "canonical": "https://kasettakonthai.com/articles/animals-cost-raise-beef-cattle",
+    "ldTypes": [
+      "Article",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "WebSite"
+    ],
+    "internalLinks": 58,
+    "productLinks": 7,
+    "scripts": 10
+  },
+  {
+    "path": "/articles/fishery-how-to-raise-white-shrimp",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/articles/fishery-how-to-raise-white-shrimp",
+    "ms": 13989,
+    "bytes": 112685,
+    "title": "วิธีเลี้ยงกุ้งขาวสำหรับมือใหม่: บ่อ น้ำ อาหาร และการจับขาย | เกษตรกรไทย",
+    "description": "วิธีเลี้ยงกุ้งขาวสำหรับมือใหม่แบบทำตามได้จริง ตั้งแต่เลือกบ่อ เตรียมน้ำ อัตราปล่อย การให้อาหาร จัดการคุณภาพน้ำ ป้องกันโรค จนถึงจับขาย พร้อมตารางดูแลและข้อผิดพลาดที่ควรเลี่ยง",
+    "robots": null,
+    "h1": [
+      "วิธีเลี้ยงกุ้งขาวสำหรับมือใหม่: บ่อ น้ำ อาหาร และการจับขาย"
+    ],
+    "canonical": "https://kasettakonthai.com/articles/fishery-how-to-raise-white-shrimp",
+    "ldTypes": [
+      "Article",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "WebSite"
+    ],
+    "internalLinks": 54,
+    "productLinks": 4,
+    "scripts": 10
+  },
+  {
+    "path": "/articles/soil-water-fertilizer-clay-soil-581",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/articles/soil-water-fertilizer-clay-soil-581",
+    "ms": 8062,
+    "bytes": 116532,
+    "title": "ดินเหนียวปลูกอะไรดี ปรับปรุงอย่างไรให้รากเดินดี | เกษตรกรไทย",
+    "description": "ดินเหนียวปลูกอะไรดี พร้อมวิธีตรวจดินเหนียวด้วยมือ ขั้นตอนปรับปรุงดินให้รากเดินดี ตารางเปรียบเทียบวัสดุปรับดิน ข้อควรระวัง และคำถามที่พบบ่อยจากประสบการณ์จริง",
+    "robots": null,
+    "h1": [
+      "ดินเหนียวปลูกอะไรดี และปรับปรุงอย่างไรให้รากเดินดี"
+    ],
+    "canonical": "https://kasettakonthai.com/articles/soil-water-fertilizer-clay-soil-581",
+    "ldTypes": [
+      "Article",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "WebSite"
+    ],
+    "internalLinks": 58,
+    "productLinks": 7,
+    "scripts": 10
+  },
+  {
+    "path": "/articles/cost-profit-checklist-796",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/articles/cost-profit-checklist-796",
+    "ms": 6814,
+    "bytes": 118090,
+    "title": "ลงทุนปลูกข้าวโพด คุ้มไหม? ต้นทุน-จุดคุ้มทุน | เกษตรกรไทย",
+    "description": "ลงทุนปลูกข้าวโพดเลี้ยงสัตว์คุ้มไหม? รวมรายการต้นทุนต่อไร่ ตารางคำนวณ Scenario ราคาดี-กลาง-แย่ จุดคุ้มทุน ปัจจัยเสี่ยง วิธีเช็กราคารับซื้อจริงก่อนลงเงิน",
+    "robots": null,
+    "h1": [
+      "Checklist ก่อนลงทุนปลูกข้าวโพด: เงินทุน เวลา ตลาด และความเสี่ยง"
+    ],
+    "canonical": "https://kasettakonthai.com/articles/cost-profit-checklist-796",
+    "ldTypes": [
+      "Article",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "WebSite"
+    ],
+    "internalLinks": 59,
+    "productLinks": 7,
+    "scripts": 10
+  },
+  {
+    "path": "/articles/diseases-care-weed-control-689",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/articles/diseases-care-weed-control-689",
+    "ms": 7027,
+    "bytes": 117888,
+    "title": "วิธีควบคุมวัชพืชในแปลงผักและนาข้าว | เกษตรกรไทย",
+    "description": "วิธีควบคุมวัชพืชในแปลงผักและนาข้าวอย่างปลอดภัย ตั้งแต่เตรียมแปลง วิธีกล จัดการน้ำ พร้อมข้อควรระวังการใช้สารกำจัดวัชพืชตามคำแนะนำทางการเกษตร ครบทุกขั้นตอน",
+    "robots": null,
+    "h1": [
+      "วัชพืชในแปลงผักและนาข้าว: วิธีคุมก่อนแย่งอาหารพืช"
+    ],
+    "canonical": "https://kasettakonthai.com/articles/diseases-care-weed-control-689",
+    "ldTypes": [
+      "Article",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "WebSite"
+    ],
+    "internalLinks": 57,
+    "productLinks": 7,
+    "scripts": 10
+  },
+  {
+    "path": "/articles/agri-tech-tools-agri-drone-940",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/articles/agri-tech-tools-agri-drone-940",
+    "ms": 7635,
+    "bytes": 115335,
+    "title": "โดรนเกษตรเหมาะกับใคร: พ่นยา หว่านปุ๋ย ต้นทุน 2569 | เกษตรกรไทย",
+    "description": "โดรนเกษตรเหมาะกับแปลงแบบไหน ต้นทุนซื้อ-เช่า-จ้างบริการต่างกันอย่างไร พร้อม Checklist ก่อนซื้อและทางเลือกประหยัดสำหรับแปลงขนาดเล็ก อ่านก่อนตัดสินใจลงทุน",
+    "robots": null,
+    "h1": [
+      "โดรนเกษตรเหมาะกับใคร: พ่นยา หว่านปุ๋ย ต้นทุน และข้อควรระวัง"
+    ],
+    "canonical": "https://kasettakonthai.com/articles/agri-tech-tools-agri-drone-940",
+    "ldTypes": [
+      "Article",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "WebSite"
+    ],
+    "internalLinks": 58,
+    "productLinks": 7,
+    "scripts": 10
+  },
+  {
+    "path": "/articles/animals-how-to-raise-layer-chicken",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/articles/animals-how-to-raise-layer-chicken",
+    "ms": 7352,
+    "bytes": 110327,
+    "title": "วิธีเลี้ยงไก่ไข่สำหรับมือใหม่ ครบทุกขั้นตอน | เกษตรกรไทย",
+    "description": "วิธีเลี้ยงไก่ไข่สำหรับมือใหม่ ตั้งแต่พื้นที่ โรงเรือน สายพันธุ์ อาหาร น้ำ สุขอนามัย ไปจนถึงตารางดูแลรายวัน พร้อมข้อผิดพลาดที่พบบ่อยและวิธีป้องกัน",
+    "robots": null,
+    "h1": [
+      "วิธีเลี้ยงไก่ไข่สำหรับมือใหม่: พื้นที่ โรงเรือน อาหาร และการดูแลรายวัน"
+    ],
+    "canonical": "https://kasettakonthai.com/articles/animals-how-to-raise-layer-chicken",
+    "ldTypes": [
+      "Article",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "WebSite"
+    ],
+    "internalLinks": 55,
+    "productLinks": 4,
+    "scripts": 10
+  },
+  {
+    "path": "/articles/soil-water-fertilizer-wh-drip-what-types",
+    "status": 200,
+    "finalUrl": "http://localhost:3040/articles/soil-water-fertilizer-wh-drip-what-types",
+    "ms": 5840,
+    "bytes": 138054,
+    "title": "ระบบน้ำหยดมีกี่แบบ เทป ท่อหยด หัวเสียบ เลือกอย่างไร | เกษตรกรไทย",
+    "description": "ระบบน้ำหยดแบ่งเป็นหัวเสียบกับฝังในท่อ เทียบเทปน้ำหยด ท่อหยด และชนิดชดเชยแรงดัน พร้อมเงื่อนไขเลือกตามพืช แหล่งน้ำ และความลาดเอียงของสวน ข้อมูล ต.ค. 2569",
+    "robots": null,
+    "h1": [
+      "ระบบน้ำหยดคืออะไร มีกี่แบบ และแบบไหนเหมาะกับสวนของเรา"
+    ],
+    "canonical": "https://kasettakonthai.com/articles/soil-water-fertilizer-wh-drip-what-types",
+    "ldTypes": [
+      "Article",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "WebSite"
+    ],
+    "internalLinks": 57,
+    "productLinks": 7,
+    "scripts": 10
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "bytes": 433,
+    "sha": -492530425
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "bytes": 987952,
+    "sha": 724659254
+  }
+]

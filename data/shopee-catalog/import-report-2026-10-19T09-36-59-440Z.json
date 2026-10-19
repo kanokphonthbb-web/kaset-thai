@@ -1,0 +1,63 @@
+{
+  "catalog": "data/shopee-catalog/catalog-2026-10-19.json",
+  "mode": "live",
+  "ranAt": "2026-10-19T09:36:59.441Z",
+  "totalInFile": 412,
+  "counts": {
+    "created": 0,
+    "updated": 0,
+    "unchanged": 412,
+    "duplicateInFile": 0,
+    "skippedInvalid": 0
+  },
+  "problems": [
+    {
+      "product_id": "25479140673",
+      "title": "ก้าวเกษตร 100cc = 1 ขวด ฉีดได้ 10ไร่ + ก้าวเกษตร 100cc = 1 ขวด ฉีดได้ 10ไร่ (ก้าวเกษตร 100cc= 2ขวด)",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "4042776890",
+      "title": "[คิมเกษตรเงินล้าน] ชุดเกษตรเงินล้าน บำรุง กำจัดแมลง กำจัดโรคพืช เกษตรเงินล้าน ปลอดสารพิษ ของแท้",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "7516946625",
+      "title": "น้ำส้มควันไม้ตรามิตรเกษตร สูตรพิเศษไม่มีน้ำมันดิน น้ำส้มควันไม้ น้ำส้มคัวนไม้ใช้ได้ทั้งด้านเกษตรและปศุสัตว์",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "40253218974",
+      "title": "เกษตรก้าวหน้า โปรโมชั่น 1 ฟรี 1 ราคาพิเศษ สารกำจัดวัชพืช เกษตรก้าวหน้า+ อินทรีย์ชีวภาพ กำจัดหญ้าแบบปลอดภัย",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "53318959542",
+      "title": "บูชเกษตร RTS บูชเหล็กชุบซิงค์ ยาว 3\" ทนทาน สำหรับงานเกษตร เครื่องจักร ขนาดรู 3/4\"-2-1/4\"",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "26809819234",
+      "title": "โปร ซื้อ2แถม2 จุลินทรีย์รักเกษตร BIO SOIL รักเกษตร ย่อยฟาง ตอซัง ย่อยข้าวดีด",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "28615721952",
+      "title": "พร้อมส่ง!! สายดูดน้ำมัน กาลักน้ำ สายเติมน้ำมัน หัวดูดน้ำ สายถ่ายน้ำตู้ปลา กาลักน้ำ จัดส่งด่วน",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    },
+    {
+      "product_id": "26217332213",
+      "title": "💥แท้ ส่งด่วน💥 PROMINENT สายจ่าย PE tube ขนาด 8x5 mm. สายจ่ายสารเคมี อุปกรณ์เเสริม อะไหล่ สายน้ำยาเคมี สายปล่อยน้ำยา",
+      "problem": "unclassified",
+      "detail": "imported, but never auto-recommended in articles"
+    }
+  ]
+}

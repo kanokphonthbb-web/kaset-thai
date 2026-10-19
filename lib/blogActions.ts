@@ -44,7 +44,19 @@ export type SavePayload = {
   faqs: FaqItem[];
   categoryId: string;
   publish: boolean;
+  /** Shopee product IDs to show on the article; "-<id>" excludes one. Omit to keep. */
+  productPicks?: string;
 };
+
+/** "123, -456\n789" -> ["123","-456","789"]; anything else is dropped. */
+function parseProductPicksInput(input: string): string[] {
+  const picks: string[] = [];
+  for (const token of input.split(/[\s,]+/)) {
+    const value = token.trim();
+    if (/^-?\d{1,20}$/.test(value) && !picks.includes(value)) picks.push(value);
+  }
+  return picks;
+}
 
 export async function savePostAction(
   id: string,
@@ -108,6 +120,9 @@ export async function savePostAction(
       focusKeyword: payload.focusKeyword,
       faqJson: JSON.stringify(faqs),
       categoryId: payload.categoryId || null,
+      ...(typeof payload.productPicks === "string"
+        ? { productsJson: JSON.stringify(parseProductPicksInput(payload.productPicks)) }
+        : {}),
       status: payload.publish ? "published" : "draft",
       publishedAt: payload.publish
         ? (existing?.publishedAt ?? savedAt)

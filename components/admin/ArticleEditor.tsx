@@ -32,6 +32,7 @@ type Initial = {
   articleType: string;
   categoryId: string;
   status: string;
+  productPicks: string;
 };
 
 const input =
@@ -89,6 +90,7 @@ export default function ArticleEditor({
   const [seoTitle, setSeoTitle] = useState(initial.seoTitle);
   const [metaDescription, setMetaDescription] = useState(initial.metaDescription);
   const [focusKeyword, setFocusKeyword] = useState(initial.focusKeyword);
+  const [productPicks, setProductPicks] = useState(initial.productPicks);
   const [articleType, setArticleType] = useState(initial.articleType);
   const [categoryId, setCategoryId] = useState(initial.categoryId);
   const [status, setStatus] = useState(initial.status);
@@ -149,6 +151,7 @@ export default function ArticleEditor({
       articleType,
       categoryId,
       publish,
+      productPicks,
     };
     startTransition(async () => {
       const res = await savePostAction(id, payload);
@@ -447,6 +450,14 @@ export default function ArticleEditor({
           </Field>
           <Field label="คีย์เวิร์ดหลัก">
             <input value={focusKeyword} onChange={(e) => setFocusKeyword(e.target.value)} className={input} />
+          </Field>
+          <Field label="สินค้าในบทความ (Shopee product ID คั่นด้วยเว้นวรรค ใส่ - หน้า ID เพื่อไม่ให้แสดง)">
+            <input
+              value={productPicks}
+              onChange={(e) => setProductPicks(e.target.value)}
+              placeholder="ว่าง = ระบบเลือกตามหัวข้อ เช่น 40157757589 -25576750371"
+              className={input}
+            />
           </Field>
           <Field label="ประเภทบทความ (กำหนดช่วงความยาว)">
             <select value={articleType} onChange={(e) => setArticleType(e.target.value)} className={input}>

@@ -9,8 +9,9 @@ import {
 import ProductCard from "@/components/ProductCard";
 import AffiliateImpressionPing from "@/components/AffiliateImpressionPing";
 import RecommendationTracker from "@/components/RecommendationTracker";
+import RecommendationCard, { AFFILIATE_DISCLOSURE } from "@/components/RecommendationCard";
 
-const DISCLOSURE =
+const LEGACY_DISCLOSURE =
   "ลิงก์นี้เป็นลิงก์พันธมิตร (affiliate link) หากคุณสั่งซื้อผ่านลิงก์นี้ เว็บไซต์อาจได้รับค่าคอมมิชชันโดยที่คุณไม่ต้องจ่ายเพิ่ม";
 
 // Shared "related products" block. Renders nothing (returns null) when there
@@ -55,18 +56,10 @@ export default async function AffiliateRecommendations({
       <h2 className="font-display text-xl font-bold text-ink">{heading}</h2>
       <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
         {recommendations.map((rec, index) => (
-          <ProductCard
-            key={rec.product.id}
-            product={rec.product}
-            compact
-            displayName={productCardName(rec.product)}
-            reason={rec.reason}
-            recommendation={{ type: rec.type, position: index + 1 }}
-          />
+          <RecommendationCard key={rec.product.id} rec={rec} position={index + 1} />
         ))}
       </div>
-      {/* Same disclosure wording used on /products/[slug] — reused, not invented */}
-      <p className="mt-4 text-xs text-stone">{DISCLOSURE}</p>
+      <p className="mt-4 text-xs text-stone">{AFFILIATE_DISCLOSURE}</p>
     </section>
   );
 }
@@ -84,7 +77,7 @@ async function LegacyRecommendations({ tags, heading }: { tags: string[]; headin
           <ProductCard key={p.id} product={p} compact />
         ))}
       </div>
-      <p className="mt-4 text-xs text-stone">{DISCLOSURE}</p>
+      <p className="mt-4 text-xs text-stone">{LEGACY_DISCLOSURE}</p>
     </section>
   );
 }

@@ -6,7 +6,8 @@ import { track, TOOL_EVENTS } from "@/lib/analytics";
 // Tracks the recommendation block it is rendered in (nearest [data-rec-section]
 // or <section>): one impression event per
 // card the first time the section scrolls into view, and a click event when a
-// card is opened. Reads only the data-rec-* attributes ProductCard sets — no
+// card is opened (recommended_product_click) or its Shopee button is clicked
+// (affiliate_product_click). Reads only the data-rec-* attributes ProductCard sets — no
 // user input or personal data.
 export default function RecommendationTracker({
   placement,
@@ -58,7 +59,14 @@ export default function RecommendationTracker({
 
     const onClick = (event: MouseEvent) => {
       const card = (event.target as Element | null)?.closest<HTMLElement>("[data-rec-id]");
-      if (card && section.contains(card)) track(TOOL_EVENTS.recommended_product_click, paramsFor(card));
+      if (!card || !section.contains(card)) return;
+      // Outbound Shopee button vs. opening the product page. Tracking runs
+      // alongside the browser's own navigation; it never blocks or delays it.
+      const outbound = (event.target as Element).closest("[data-affiliate-link]");
+      track(
+        outbound ? TOOL_EVENTS.affiliate_product_click : TOOL_EVENTS.recommended_product_click,
+        paramsFor(card),
+      );
     };
     section.addEventListener("click", onClick);
 
