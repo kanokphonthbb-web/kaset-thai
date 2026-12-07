@@ -31,8 +31,9 @@ import { canonicalArticleSlug } from "@/lib/articleSeoRules.mjs";
 
 type Params = { params: { slug: string } };
 
-// ISR: สินค้าจาก DB (Turso) อัปเดตได้ — regenerate ทุก 5 นาที
-export const revalidate = 300;
+// ISR: สินค้าจาก DB (Turso) อัปเดตได้ — regenerate ทุก 24 ชม.
+// แก้ผ่าน admin จะ revalidatePath ทันที; สคริปต์ที่เขียน DB ตรงจะขึ้นภายใน 24 ชม.
+export const revalidate = 86400;
 export const dynamicParams = true;
 export const dynamic = "force-static";
 

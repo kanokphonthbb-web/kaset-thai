@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { CATEGORIES } from "@/lib/data";
 import { prisma } from "@/lib/prisma";
@@ -87,5 +87,8 @@ export async function saveProductEditorialAction(id: string, formData: FormData)
   revalidatePath("/sitemap.xml");
   revalidatePath("/admin");
   revalidatePath("/admin/products");
+  revalidatePath("/products/category/[slug]", "page");
+  // Cached product list used by article pages (lib/productsCache.ts).
+  revalidateTag("products");
   redirect(editUrl(id, { saved: "1" }));
 }

@@ -135,13 +135,16 @@ export async function savePostAction(
 
   revalidatePath("/blog");
   revalidatePath(`/articles/${slug}`);
+  revalidatePath("/blog/category/[slug]", "page");
   revalidatePath("/admin/articles");
   return { ok: true, errors: [], slug };
 }
 
 export async function deletePostAction(id: string) {
-  await prisma.article.delete({ where: { id } });
+  const deleted = await prisma.article.delete({ where: { id } });
   revalidatePath("/blog");
+  revalidatePath(`/articles/${deleted.slug}`);
+  revalidatePath("/blog/category/[slug]", "page");
   revalidatePath("/admin/articles");
   redirect("/admin/articles");
 }

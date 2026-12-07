@@ -6,7 +6,9 @@ import { SITE_URL } from "@/lib/site";
 import { getLatestPrices, getPriceDataStatus } from "@/lib/agri-data/service";
 import PriceList from "@/components/PriceList";
 
-export const revalidate = 300;
+// ราคาอัปเดตจาก cron วันละครั้ง (ไม่มี revalidatePath) — ใช้ 1 ชม. แทน 24 ชม.
+// เพื่อไม่ให้แสดงราคาเมื่อวานนานเกินไปหลัง sync
+export const revalidate = 3600;
 
 const TITLE = "ราคาสินค้าเกษตรล่าสุด";
 const DESCRIPTION =

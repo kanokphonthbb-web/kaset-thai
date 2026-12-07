@@ -14,7 +14,7 @@ import {
   categoryArchiveHref,
 } from "@/lib/articleDiscovery";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 type PageProps = {
   params: { slug: string };

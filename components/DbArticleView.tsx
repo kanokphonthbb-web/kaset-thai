@@ -23,8 +23,8 @@ import {
   articleContentModifiedAt,
   categoryArchiveHref,
 } from "@/lib/articleDiscovery";
+import { getCachedIndexableProducts } from "@/lib/productsCache";
 import {
-  getAllProducts,
   injectProductLinks,
   getProductsByShopeeIds,
   isProductIndexable,
@@ -202,14 +202,14 @@ export default async function DbArticleView({ post }: { post: DbPost }) {
     related = curated.slice(0, 4).map(curatedRecommendation);
     // Top up with rule-based matches on the article topic (never random fill).
     if (related.length < 3) {
-      const products = (await getAllProducts()).filter(isProductIndexable);
+      const products = await getCachedIndexableProducts();
       related = [
         ...related,
         ...articleRecommendations(products, topicContext, { exclude: picks.exclude, already: related }),
       ];
     }
   } else {
-    const products = (await getAllProducts()).filter(isProductIndexable);
+    const products = await getCachedIndexableProducts();
     linkedContent = injectProductLinks(content, products, 3);
     // Rule-based match on the article topic; hidden when fewer than two fit.
     related = articleRecommendations(products, topicContext, { exclude: picks.exclude });

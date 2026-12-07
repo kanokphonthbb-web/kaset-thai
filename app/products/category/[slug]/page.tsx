@@ -50,7 +50,7 @@ export function generateMetadata({ params, searchParams }: PageProps): Metadata 
   });
 }
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export default async function ProductCategoryPage({ params, searchParams }: PageProps) {
   const category = getProductCategoryInfo(params.slug);

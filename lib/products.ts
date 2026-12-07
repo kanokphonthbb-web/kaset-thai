@@ -124,7 +124,7 @@ export const PRODUCT_EDITORIAL_OVERRIDES: Readonly<
   },
 });
 
-function toProduct(row: {
+export type ProductRow = {
   id: string;
   slug: string;
   name: string;
@@ -144,7 +144,9 @@ function toProduct(row: {
   priceCheckedAt: Date | null;
   relatedArticlesJson: string;
   updatedAt: Date;
-}): Product {
+};
+
+function toProduct(row: ProductRow): Product {
   let keywords: string[] = [];
   try {
     keywords = JSON.parse(row.keywords);
@@ -487,6 +489,14 @@ export function productStructuredData(
 
 export async function getAllProducts(): Promise<Product[]> {
   const rows = await prisma.product.findMany({ where: { status: "active" }, orderBy: { createdAt: "asc" } });
+  return productsFromRows(rows);
+}
+
+/**
+ * Same mapping getAllProducts applies to its rows. Exported so the cached
+ * product list (lib/productsCache.ts) produces exactly the same Product[].
+ */
+export function productsFromRows(rows: ProductRow[]): Product[] {
   return rows.map(toProduct).filter((product) => isCanonicalProductSlug(product.slug));
 }
 
@@ -592,6 +602,59 @@ export function findMatchingProducts(text: string, products: Product[], max = 3)
 
 const SKIP_TAGS = new Set(["a", "script", "style", "h1", "h2", "h3", "h4", "h5", "h6"]);
 
+type KeywordCandidate = { keyword: string; product: Product };
+type KeywordIndex = {
+  // Same list and order the original implementation built per call:
+  // all keywords (length >= 2), stable-sorted longest-first.
+  candidates: KeywordCandidate[];
+  // Candidate positions grouped by the keyword's first two characters.
+  byPrefix: Map<string, number[]>;
+};
+
+// Built once per product array. The cached article product set
+// (lib/productsCache.ts) is the same array across renders, so this is
+// computed once per cached product set instead of on every render.
+const keywordIndexCache = new WeakMap<Product[], KeywordIndex>();
+
+function productKeywordIndex(products: Product[]): KeywordIndex {
+  let index = keywordIndexCache.get(products);
+  if (!index) {
+    const candidates = products
+      .flatMap((p) => p.keywords.map((k) => ({ keyword: k, product: p })))
+      .filter((c) => c.keyword && c.keyword.length >= 2)
+      .sort((a, b) => b.keyword.length - a.keyword.length);
+    const byPrefix = new Map<string, number[]>();
+    candidates.forEach((c, i) => {
+      const prefix = c.keyword.slice(0, 2);
+      const bucket = byPrefix.get(prefix);
+      if (bucket) bucket.push(i);
+      else byPrefix.set(prefix, [i]);
+    });
+    index = { candidates, byPrefix };
+    keywordIndexCache.set(products, index);
+  }
+  return index;
+}
+
+/**
+ * Positions (ascending, i.e. in candidate order) of every candidate whose first
+ * two characters occur somewhere in `text`. A keyword that occurs in `text`
+ * always has its prefix there too, so the skipped candidates are exactly ones
+ * whose indexOf would be -1: iterating these gives the same first hit.
+ */
+function candidatePositionsFor(text: string, byPrefix: Map<string, number[]>): number[] {
+  const seen = new Set<string>();
+  const positions: number[] = [];
+  for (let i = 0; i + 1 < text.length; i++) {
+    const prefix = text.slice(i, i + 2);
+    if (seen.has(prefix)) continue;
+    seen.add(prefix);
+    const bucket = byPrefix.get(prefix);
+    if (bucket) for (const position of bucket) positions.push(position);
+  }
+  return positions.sort((a, b) => a - b);
+}
+
 /**
  * Wraps the first occurrence of each matched product keyword in article HTML
  * with a link to /products/[slug] — an internal link, not the raw affiliate URL.
@@ -602,11 +665,8 @@ const SKIP_TAGS = new Set(["a", "script", "style", "h1", "h2", "h3", "h4", "h5",
 export function injectProductLinks(html: string, products: Product[], max = 3): string {
   if (!html || products.length === 0) return html;
 
-  // Sort candidate keywords longest-first across all products for specific-match priority.
-  const candidates = products
-    .flatMap((p) => p.keywords.map((k) => ({ keyword: k, product: p })))
-    .filter((c) => c.keyword && c.keyword.length >= 2)
-    .sort((a, b) => b.keyword.length - a.keyword.length);
+  // Candidate keywords sorted longest-first across all products for specific-match priority.
+  const { candidates, byPrefix } = productKeywordIndex(products);
 
   const root = parse(html);
   const usedProductIds = new Set<string>();
@@ -627,7 +687,8 @@ export function injectProductLinks(html: string, products: Product[], max = 3): 
         // via the parent's exchangeChild (parent is always an HTMLElement here).
         const text = child.rawText;
         if (!text || !text.trim()) continue;
-        for (const { keyword, product } of candidates) {
+        for (const position of candidatePositionsFor(text, byPrefix)) {
+          const { keyword, product } = candidates[position];
           if (usedProductIds.has(product.id)) continue;
           const idx = text.indexOf(keyword);
           if (idx === -1) continue;

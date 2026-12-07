@@ -20,8 +20,8 @@ import {
   parseArticleProductPicks,
 } from "@/lib/productRelevance";
 import articleProductPicksRaw from "@/data/articleProductPicks.json";
+import { getCachedIndexableProducts } from "@/lib/productsCache";
 import {
-  getAllProducts,
   getProductsByShopeeIds,
   injectProductLinks,
   isProductIndexable,
@@ -56,9 +56,10 @@ function linkProductsInParagraphs(paragraphs: string[], products: Product[], max
 
 type Params = { params: { slug: string } };
 
-// ISR: บทความจาก DB (Turso) อัปเดตได้ — regenerate ทุก 5 นาที
+// ISR: บทความจาก DB (Turso) อัปเดตได้ — regenerate ทุก 24 ชม. (ลด function CPU บน Vercel)
+// แก้ผ่าน admin จะ revalidatePath/revalidateTag ทันที; สคริปต์ที่เขียน DB ตรงจะขึ้นภายใน 24 ชม.
 // (ก่อนหน้านี้ไม่มีค่านี้ หน้าเลยถูก cache ถาวร รูปปก/แก้ไขไม่ขึ้น)
-export const revalidate = 300;
+export const revalidate = 86400;
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -156,7 +157,7 @@ export default async function ArticlePage({ params }: Params) {
   const faqs = content.faqs ?? [];
 
   // สินค้าเพื่อการเกษตรที่อาจเกี่ยวข้องกับบทความนี้
-  const products = (await getAllProducts()).filter(isProductIndexable);
+  const products = await getCachedIndexableProducts();
   const allParagraphs = content.sections.flatMap((s) => s.body);
   const linkedParagraphs = linkProductsInParagraphs(allParagraphs, products, 3);
 

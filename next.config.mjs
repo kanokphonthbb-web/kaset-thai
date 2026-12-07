@@ -5,9 +5,12 @@ import { PRODUCT_REDIRECTS } from "./lib/productCanonical.mjs";
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    // 1440px avoids sending the much larger 1920px hero variant to common
-    // laptop/desktop viewports while keeping a full-width responsive image.
-    deviceSizes: [320, 420, 640, 750, 828, 1080, 1200, 1440, 1920, 2048, 3840],
+    // Fewer widths = fewer billed image transformations. 1440px is kept so
+    // common laptop/desktop viewports don't get the much larger 1920px hero.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920],
+    // Uploads always get a new file name (app/api/admin/upload), so an
+    // optimized image never needs to change at the same URL: cache 31 days.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "images.pexels.com" },
