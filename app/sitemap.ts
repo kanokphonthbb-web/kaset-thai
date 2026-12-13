@@ -8,6 +8,7 @@ import { isArticleIndexable } from "@/lib/articleNoindex.mjs";
 import { getAllProducts, isProductIndexable } from "@/lib/products";
 import { PRODUCT_CATEGORIES } from "@/lib/productCategories";
 import { PROVINCES } from "@/lib/weather/locations";
+import { PRODUCT_SLUGS } from "@/lib/agri-data/slugs";
 import {
   articleContentModifiedAt,
   categoryArchiveHref,
@@ -25,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/tools",
     "/blog",
     "/products",
+    "/tanks",
     "/prices",
     "/weather",
     "/farm-dashboard",
@@ -39,6 +41,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // หน้าอากาศรายจังหวัด — พยากรณ์สด + บริบทเกษตร (unique value ต่อจังหวัด)
   const weatherProvinceRoutes = PROVINCES.map((p) => ({
     url: `${SITE_URL}/weather/${p.slug}`,
+    changeFrequency: "daily" as const,
+    priority: 0.6,
+  }));
+
+  const priceProductRoutes = Object.values(PRODUCT_SLUGS).filter((slug) => slug !== "dry-coconut-small").map((slug) => ({
+    url: `${SITE_URL}/prices/${slug}`,
     changeFrequency: "daily" as const,
     priority: 0.6,
   }));
@@ -123,6 +131,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const all = [
     ...staticRoutes,
     ...weatherProvinceRoutes,
+    ...priceProductRoutes,
     ...categoryRoutes,
     ...categoryArchiveRoutes,
     ...toolRoutes,

@@ -67,6 +67,12 @@ const TYPE_CATEGORY: Record<string, string> = {
   drinker: "animals",
   "animal-housing": "animals",
   aeration: "fishery",
+  "water-tank": "soil-water-fertilizer",
+  "seed-drill": "plants",
+  shredder: "agri-tech-tools",
+  "farm-camera": "agri-tech-tools",
+  "food-dryer": "market",
+  beekeeping: "animals",
 };
 
 // Fallback when a title matches no product type.

@@ -66,6 +66,12 @@ export type ProductTypeId =
   | "pond"
   | "pest-trap"
   | "farm-ppe"
+  | "food-dryer"
+  | "seed-drill"
+  | "shredder"
+  | "farm-camera"
+  | "beekeeping"
+  | "water-tank"
   | "book";
 
 type ProductTypeRule = {
@@ -107,6 +113,55 @@ const TYPE_RULES: readonly ProductTypeRule[] = [
     label: "อะไหล่โดรนเกษตร",
     reason: "อุปกรณ์เสริมสำหรับผู้ใช้โดรนพ่นสารหรือหว่านปุ๋ย",
     include: /อะไหล่โดรน|โดรน.*(?:สายชาร์จ|ใบพัด|แบตเตอรี่|หัวฉีด|มอเตอร์|ถังน้ำยา|ตู้ชาร์จ)|(?:สายชาร์จ|ใบพัด|แบตเตอรี่|หัวฉีด|มอเตอร์|ตู้ชาร์จ).*โดรน/u,
+  },
+  // Machines whose names also contain seed/feed/glove words; must sit above
+  // seed, animal-feed, hand-tool and pest-trap.
+  {
+    id: "food-dryer",
+    label: "เครื่องอบแห้ง",
+    reason: "ใช้อบผลไม้ สมุนไพร หรือผลผลิตแปรรูปให้แห้งก่อนบรรจุขาย",
+    include: /เครื่องอบ(?:ผลไม้|แห้ง|อาหาร|สมุนไพร|ลมร้อน)|อบผลไม้แห้ง|food\s*dehydrat|ตู้อบ(?:แห้ง|ผลไม้|พลังงานแสงอาทิตย์|โซลา)/iu,
+    exclude: /ขนม(?:หมา|แมว)|อาหารสุนัข|อาหารแมว/u,
+    checkBeforeBuy: ["จำนวนชั้นและขนาดถาดเทียบกับปริมาณที่จะอบต่อรอบ", "วัตต์และช่วงอุณหภูมิที่ตั้งได้ตามที่ร้านระบุ", "ถาดถอดล้างได้หรือไม่"],
+  },
+  {
+    id: "seed-drill",
+    label: "เครื่องหยอดเมล็ด",
+    reason: "ใช้หยอดเมล็ดเป็นหลุมให้ระยะสม่ำเสมอ ลดการก้มหยอดทีละหลุม",
+    include: /เครื่องหยอด(?:เมล็ด|ข้าว)|ครื่องหยอด|รถหยอด|หยอดเมล็ดพันธ|ทุ้งหยอด|ที่หยอดเมล็ด/u,
+    exclude: /หยอดปุ๋ย|พ่นยา/u,
+    checkBeforeBuy: ["ขนาดรู/จานหยอดเหมาะกับเมล็ดที่จะปลูก (ข้าวโพด ถั่ว ข้าว)", "ปรับจำนวนเมล็ดต่อหลุมได้หรือไม่", "แบบมือถือหรือแบบรถเข็นตามขนาดแปลง"],
+  },
+  {
+    id: "shredder",
+    label: "เครื่องย่อยกิ่งไม้",
+    reason: "ใช้ย่อยกิ่งไม้และเศษพืชเป็นวัสดุคลุมดินหรือทำปุ๋ยหมักแทนการเผา",
+    include: /เครื่องย่อย(?:กิ่ง|ใบ|เศษ|ขนาดเล็ก)|ย่อยกิ่งไม้|เครื่องสับย่อย|เครื่องบดกิ่ง|เครื่องสับกิ่ง|wood\s*chipper|shredder/iu,
+    checkBeforeBuy: ["ขนาดกิ่งสูงสุดที่ย่อยได้ (นิ้ว/ซม.) ตามที่ร้านระบุ", "ใช้เครื่องยนต์เบนซินหรือมอเตอร์ไฟฟ้า", "สวมแว่นและถุงมือ และห้ามดันกิ่งด้วยมือเข้าใกล้ใบมีด"],
+  },
+  {
+    id: "farm-camera",
+    label: "กล้องวงจรปิดฟาร์ม",
+    reason: "ใช้ดูคอกสัตว์ โรงเรือน หรือแปลงจากมือถือ และเก็บภาพย้อนหลังเมื่อของหาย",
+    include: /กล้องวงจรปิด|กล้องวงจร|กล้องไร้สาย|ip\s*camera|cctv|กล้องดักถ่าย|camera\s*trap/iu,
+    exclude: /ขาตั้งกล้อง|หัวหนีบ|เสื้อ|กล้องแอบ|กล้องจิ๋ว|ซ่อน/u,
+    checkBeforeBuy: ["ใช้ WiFi ซิม 4G หรือสาย และสัญญาณถึงจุดติดตั้งหรือไม่", "ไฟเลี้ยงจากปลั๊ก โซลาร์ หรือแบตเตอรี่", "กันน้ำสำหรับติดกลางแจ้ง และเก็บภาพในการ์ดหรือคลาวด์"],
+  },
+  {
+    id: "beekeeping",
+    label: "อุปกรณ์เลี้ยงผึ้ง",
+    reason: "อุปกรณ์ป้องกันตัวและดูแลรังระหว่างตรวจรังหรือเก็บน้ำผึ้ง",
+    include: /เลี้ยงผึ้ง|ถุงมือ(?:คนเลี้ยง)?ผึ้ง|ผึ้งถุงมือ|ชุดกันผึ้ง|หมวกกันผึ้ง|กล่อง(?:รัง|เลี้ยง)ผึ้ง|คอนผึ้ง|ดักด้วงผึ้ง|ด้วงดักผึ้ง|เครื่องสลัดน้ำผึ้ง|เครื่องปั่นน้ำผึ้ง|ที่พ่นควันผึ้ง|beekeep/iu,
+    exclude: /น้ำผึ้งแท้|น้ำผึ้ง\s*\d+\s*(?:ml|มล|กรัม|g)\b/iu,
+    checkBeforeBuy: ["ขนาดถุงมือหรือชุดพอดีตัวและข้อมือรัดแน่น", "ใช้กับผึ้งชนิดที่เลี้ยง (โพรง พันธุ์ ชันโรง) ได้ตามที่ร้านระบุ"],
+  },
+  {
+    id: "water-tank",
+    label: "ถังเก็บน้ำ",
+    reason: "ใช้สำรองน้ำฝนหรือน้ำบาดาลไว้รดแปลงและให้สัตว์ช่วงขาดน้ำ",
+    include: /ถังเก็บน้ำ|แท็งก์น้ำ|แทงค์น้ำ|ถังน้ำ\s*\d{3,}\s*ลิตร|water\s*tank/iu,
+    exclude: /พ่นยา|ถังพ่น|ถังน้ำยา|ไฮโดร/u,
+    checkBeforeBuy: ["ความจุ (ลิตร) เทียบกับน้ำที่ใช้ต่อวัน", "วัสดุ PE สแตนเลส หรือไฟเบอร์ และทนแดดหรือไม่", "ขนาดรูเข้า-ออก และค่าจัดส่งถึงหน้าบ้าน"],
   },
   {
     id: "account-book",
@@ -567,6 +622,23 @@ const TOPIC_RULES: ReadonlyArray<{ test: RegExp; types: readonly ProductTypeId[]
   { test: /ไก่(?!ไข่)|เป็ด|ห่าน/u, types: ["feeder", "drinker", "animal-housing", "animal-feed", "farm-sanitation"] },
   { test: /หมู|สุกร|วัว|โค(?:เนื้อ|นม|ขุน)|แพะ|แกะ|กระบือ|ควาย|ปศุสัตว์/u, types: LIVESTOCK },
   { test: /กุ้ง|ปลา|กบ|หอย|ปู(?:นา|ม้า|ทะเล)|บ่อ(?!ย|ไส้เดือน)|ประมง|สัตว์น้ำ/u, types: AQUA },
+  { test: /หญ้าเนเปียร์|อัดฟาง|หญ้าแห้ง|อัดเม็ด|ผสมอาหารสัตว์|อาหารหยาบ|หญ้าหมัก/u, types: LIVESTOCK },
+  { test: /ผึ้ง|ชันโรง/u, types: ["beekeeping"] },
+  // Product-led topics: the article's own machine or kit ranks first.
+  { test: /แปรรูป|อบแห้ง|ตู้อบ|เครื่องอบ|ตากแห้ง|กล้วยตาก|กล้วยฉาบ|ข้าวเกรียบ|ผลไม้แห้ง|น้ำมันมะพร้าว|\bvco\b/iu, types: ["food-dryer", "packaging", "product-label", "produce-scale"] },
+  { test: /หยอดเมล็ด|เครื่องหยอด|รถหยอด|นาหยอด/u, types: ["seed-drill", "seedling-supply"] },
+  { test: /ย่อยกิ่ง|ย่อยเศษ|สับย่อย|เศษกิ่ง|ใบไม้แห้ง|ไม่เผา|ลดการเผา/u, types: ["shredder", "pruning-tool", "grass-cutter"] },
+  { test: /กล้องวงจรปิด|กล้อง(?:ดู|ติด|เฝ้า)|cctv|ลักขโมย|ขโมย/iu, types: ["farm-camera", "solar"] },
+  { test: /ถังเก็บน้ำ|กักเก็บน้ำ|เก็บน้ำฝน|น้ำฝน|สระเก็บน้ำ|ขุดสระ|สำรองน้ำ/u, types: ["water-tank", "pump", "water-hose", "pipe-fitting"] },
+  { test: /เครื่องชั่ง|ชั่งน้ำหนัก|ตาชั่ง|คัด(?:แยก)?ขนาด|คัดผลไม้|คัดเกรด/u, types: ["produce-scale", "packaging", "account-book"] },
+  { test: /เครื่องวัด|\bec\b|\btds\b|คลอโรฟิลล์|spad|ความชื้นดิน/iu, types: ["soil-meter", "water-test"] },
+  { test: /อากาศหนาว|หน้าหนาว|ฤดูหนาว|น้ำค้างแข็ง|แม่คะนิ้ง|ลมหนาว/u, types: ["greenhouse-cover", "mulch"] },
+  { test: /อินเวอร์เตอร์|แบตเตอรี่|แสงอาทิตย์|พลังงานทดแทน/u, types: ["solar"] },
+  { test: /qr\s*code|คิวอาร์|ตรวจสอบย้อนกลับ|ย้อนกลับได้/iu, types: ["product-label", "account-book"] },
+  { test: /ตารางวา|กี่งาน|ไร่ละ|วัดพื้นที่|คำนวณพื้นที่|ระยะปลูก/u, types: ["measuring-tool", "plot-label"] },
+  { test: /ผลผลิตต่อไร่|ได้กี่ตัน|ได้กี่กิโล|ผลผลิตเฉลี่ย|ประเมินผลผลิต|ผลผลิตตกต่ำ/u, types: ["produce-scale", "account-book"] },
+  { test: /เกษตรผสมผสาน|ผสมผสาน|โคก\s*หนอง\s*นา|ทฤษฎีใหม่|วนเกษตร|ฟาร์มวันหยุด|ตารางงาน|แรงงานฟาร์ม|วางผัง|แผนผัง/u, types: ["account-book", "planner-board", "drip", "seedling-supply", "hand-tool", "plot-label"] },
+  { test: /ให้น้ำอัตโนมัติ|ระบบให้น้ำ|การให้น้ำ/u, types: WATER },
   // Specific water topics first so the article's own product type leads.
   { test: /โซลาร์|โซล่า/u, types: ["solar", "pump", "submersible-pump", "water-hose"] },
   { test: /ปั๊ม|ปั้ม|สูบน้ำ/u, types: ["pump", "submersible-pump", "water-hose", "pipe-fitting"] },
@@ -579,6 +651,8 @@ const TOPIC_RULES: ReadonlyArray<{ test: RegExp; types: readonly ProductTypeId[]
   { test: /โดรน/u, types: ["drone-part", "sprayer"] },
   { test: /พ่นยา|พ่นปุ๋ย|ฉีดพ่น|พ่นทางใบ|เครื่องพ่น|ถังพ่น|พ่นสาร/u, types: ["sprayer", "farm-ppe", "fertilizer"] },
   { test: /ดินปลูก|วัสดุปลูก|ปลูกในกระถาง|ปลูกลงกระถาง|ไม้กระถาง|ปลูกผักในถุง|แคคตัส|ไม้อวบน้ำ/u, types: ["growing-media", "seedling-supply"] },
+  { test: /น้ำหมัก|\bem\b|อีเอ็ม|ชีวภาพ|ชีวภัณฑ์/iu, types: ["fertilizer", "biocontrol", "sprayer"] },
+  { test: /ธาตุ(?:รอง|เสริม)|โบรอน|สังกะสี|แมกนีเซียม|แคลเซียม|ซิลิกา|เถ้าแกลบ|ขาดธาตุ/u, types: ["fertilizer", "soil-meter", "sprayer"] },
   { test: /ปุ๋ย|ธาตุอาหาร|ดิน|ค่า\s*ph|พีเอช/iu, types: ["soil-meter", "fertilizer", "hand-tool", "mulch"] },
   { test: /ตัดแต่งกิ่ง|ตัดกิ่ง|แต่งกิ่ง|ทรงพุ่ม|ตัดแต่งทรง|เก็บเกี่ยวผลไม้/u, types: ["pruning-tool", "hand-tool"] },
   { test: /ตัดหญ้า|กำจัดวัชพืช|วัชพืช/u, types: ["grass-cutter", "mulch", "hand-tool", "farm-ppe"] },
@@ -590,7 +664,15 @@ const TOPIC_RULES: ReadonlyArray<{ test: RegExp; types: readonly ProductTypeId[]
   { test: /ราคาขาย|ขายผลผลิต|ตลาด|แพ็ก|บรรจุ|ฉลาก|แบรนด์/u, types: ["product-label", "packaging", "produce-scale"] },
   { test: /gap|มาตรฐาน|ออร์แกนิก|อินทรีย์/iu, types: ["account-book", "plot-label", "farm-sanitation"] },
   { test: /โรค|แมลง|ศัตรูพืช|เชื้อรา/u, types: ["pest-trap", "biocontrol", "sprayer", "farm-ppe"] },
+  // Named pests/diseases. Never bare "ไร" (matches ไร่).
+  { test: /เพลี้ย|หนอน(?!แมลงวัน)|ไร(?:แดง|ขาว|สี่ขา)|ราแป้ง|ราดำ|ราสนิม|แอนแทรคโนส|ใบไหม้|ใบด่าง|ใบจุด|รากเน่า|โคนเน่า|ผลเน่า|ยางไหล|ไวรัส|ไตรโคเดอร์มา|บิวเวอเรีย|เมตาไรเซียม|บาซิลลัส/u, types: ["pest-trap", "biocontrol", "sprayer", "farm-ppe"] },
 ];
+
+// Plant-care fallback: an article that names a crop but matched no topic rule
+// still gets general crop-care gear (subject-gated types filter by that crop).
+const PLANT_CARE: ProductTypeId[] = ["fertilizer", "pruning-tool", "hand-tool", "sprayer", "soil-meter", "seed"];
+// Market, policy and news pages name crops without any buying intent.
+const NO_CARE_INTENT = /ขาย|ราคา|ส่งออก|ส่งจีน|ตลาด|ประกัน|มาตรการ|ชดเชย|สัญญา|โรงงาน|สหกรณ์|นโยบาย|วงเงิน|ทะเบียน|ใบอนุญาต|ข่าว|ภาษี|สินเชื่อ|แคดเมียม|สารตกค้าง/u;
 
 /** Builds an article context from its text. Returns null when no topic is recognised. */
 export function articleContext(text: string): RecommendationContext | null {
@@ -600,8 +682,12 @@ export function articleContext(text: string): RecommendationContext | null {
     if (!rule.test.test(clean)) continue;
     for (const t of rule.types) if (!types.includes(t)) types.push(t);
   }
-  if (types.length === 0) return null;
-  return { types, subjects: extractSubjects(text) };
+  const subjects = extractSubjects(text);
+  if (types.length === 0) {
+    if (NO_CARE_INTENT.test(clean) || !subjects.some((s) => !ANIMAL_KEYS.has(s))) return null;
+    types.push(...PLANT_CARE);
+  }
+  return { types, subjects };
 }
 
 // ─── Scoring ─────────────────────────────────────────────────

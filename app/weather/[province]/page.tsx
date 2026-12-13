@@ -9,6 +9,9 @@ import { SITE_URL } from "@/lib/site";
 import { findProvinceBySlug } from "@/lib/weather/locations";
 import { getProvinceWeather } from "@/lib/weather/weatherService";
 import { condInfo, type CondInfo } from "@/lib/weather/condCodes";
+import { getProvinceAir } from "@/lib/env-data/air4thai";
+import { getProvinceEnv } from "@/lib/env-data/service";
+import ProvinceEnvSections from "@/components/weather/ProvinceEnvSections";
 
 type Params = { params: { province: string } };
 
@@ -53,8 +56,8 @@ const COND_EMOJI: Record<CondInfo["group"], string> = {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const province = findProvinceBySlug(params.province);
   if (!province) notFound();
-  const title = `อากาศ${province.nameTh}วันนี้ พยากรณ์ฝนเพื่อวางแผนการเกษตร`;
-  const description = `พยากรณ์อากาศจังหวัด${province.nameTh}จากกรมอุตุนิยมวิทยา เช็กฝน อุณหภูมิ ลม ความชื้น ช่วงฝนน้อยตามข้อมูลพยากรณ์ และตัวชี้วัดสำหรับวางแผนงานฟาร์ม`;
+  const title = `สภาพอากาศ${province.nameTh} วันนี้ พรุ่งนี้ 7 วัน ฝนตกไหม PM2.5`;
+  const description = `สภาพอากาศจังหวัด${province.nameTh} พยากรณ์ 7 วันจากกรมอุตุนิยมวิทยา พร้อมค่าฝุ่น PM2.5 ปริมาณฝนที่วัดได้จริง และระดับน้ำในเขื่อน สำหรับวางแผนงานฟาร์ม`;
   return pageMeta({ title, description, path: `/weather/${province.slug}` });
 }
 
@@ -62,7 +65,12 @@ export default async function ProvinceWeatherPage({ params }: Params) {
   const province = findProvinceBySlug(params.province);
   if (!province) notFound();
 
-  const view = await getProvinceWeather(province.slug);
+  // แหล่งข้อมูลทั้งสามอิสระต่อกัน — ตัวใดล้มเหลวจะได้ null และหน้าแสดง empty state ของส่วนนั้น
+  const [view, air, env] = await Promise.all([
+    getProvinceWeather(province.slug),
+    getProvinceAir(province.slug),
+    getProvinceEnv(province.slug),
+  ]);
 
   const url = `${SITE_URL}/weather/${province.slug}`;
   const jsonLd = {
@@ -72,7 +80,7 @@ export default async function ProvinceWeatherPage({ params }: Params) {
         "@type": "WebPage",
         "@id": `${url}#webpage`,
         url,
-        name: `อากาศ${province.nameTh}วันนี้ พยากรณ์ฝนเพื่อวางแผนการเกษตร`,
+        name: `สภาพอากาศ${province.nameTh} วันนี้ พรุ่งนี้ 7 วัน ฝนตกไหม PM2.5`,
         inLanguage: "th-TH",
         isPartOf: { "@id": `${SITE_URL}/#website` },
       },
@@ -384,6 +392,8 @@ export default async function ProvinceWeatherPage({ params }: Params) {
                 </div>
               </div>
             )}
+
+            <ProvinceEnvSections province={province} air={air} env={env} />
           </div>
         </section>
       </main>

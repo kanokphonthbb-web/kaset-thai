@@ -79,6 +79,22 @@ export default function Footer() {
           </div>
 
           <div className="mt-12 border-t border-ash/60 pt-6 text-sm text-stone">
+            <p className="mb-2">
+              ติดต่อเรา:{" "}
+              <a
+                href="mailto:kanokphon.th.bb@gmail.com"
+                className="transition-colors hover:text-ink"
+              >
+                kanokphon.th.bb@gmail.com
+              </a>
+              {" · "}
+              <a
+                href="tel:0899420818"
+                className="transition-colors hover:text-ink"
+              >
+                089-942-0818
+              </a>
+            </p>
             <p>
               © {new Date().getFullYear()} เกษตรกรไทย · ปลูกเป็น เลี้ยงเป็น
               ทำเกษตรให้มีรายได้

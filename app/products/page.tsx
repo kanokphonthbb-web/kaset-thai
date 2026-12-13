@@ -132,6 +132,12 @@ export default async function ProductsPage({ searchParams }: PageProps) {
               desc="ค้นหาตามงานที่ต้องทำ พร้อมอ่านประโยชน์ วิธีใช้ วิธีเลือก และข้อควรระวังก่อนออกไปตรวจสอบรายละเอียดกับร้านค้า"
               headingLevel={1}
             />
+            <p className="mt-4 text-sm text-stone">
+              กำลังมองหาถัง?{" "}
+              <Link href="/tanks" className="font-medium text-ink underline">
+                อ่านคู่มือถังพลาสติกและถังเพื่อการเกษตร
+              </Link>
+            </p>
 
             <div className="mt-12">
               <div className="sticky top-[72px] z-30 -mx-4 rounded-2xl bg-paper/95 px-4 py-4 shadow-sm ring-1 ring-ash/15 backdrop-blur sm:top-20">

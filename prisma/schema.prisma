@@ -182,3 +182,17 @@ model DataSyncRun {
   rowsUpdated  Int       @default(0)
   error        String?
 }
+
+// snapshot ข้อมูลสิ่งแวดล้อมสาธารณะ (ThaiWater/Air4Thai) สรุปรายวัน — append/upsert ตามวันที่ของแหล่งข้อมูล
+model EnvSnapshot {
+  id         String   @id @default(cuid())
+  source     String // "thaiwater" | "air4thai"
+  kind       String // "dam" | "rain-province" | "waterlevel-province" | "aqi-province"
+  key        String // dam id หรือ province slug
+  sourceDate String // YYYY-MM-DD (Asia/Bangkok) ของข้อมูล
+  dataJson   String // compact JSON payload
+  fetchedAt  DateTime @default(now())
+
+  @@unique([source, kind, key, sourceDate])
+  @@index([kind, key, sourceDate])
+}

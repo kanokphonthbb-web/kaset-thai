@@ -1,3 +1,4 @@
+import { slugForName } from "@/lib/agri-data/slugs";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -125,6 +126,7 @@ export default async function PricesPage() {
                       priceMax: row.priceMax,
                       unit: row.unit,
                       sourceDateTh: dateTh.format(row.sourceDate),
+                      href: slugForName(row.productName) ? `/prices/${slugForName(row.productName)}` : undefined,
                     }))}
                   />
                 </div>

@@ -113,6 +113,34 @@ test("empty result when nothing fits, and unknown topics give no context", () =>
   assert.equal(articleContext("ประวัติศาสตร์ไทยสมัยสุโขทัย บ่อยครั้ง"), null);
 });
 
+test("machines named after seeds, feed or bees get their own type", () => {
+  const cases: Array<[string, string | null]> = [
+    ["เครื่องหยอดเมล็ดพันธุ์ ปลูกข้าวโพด ถั่ว", "seed-drill"],
+    ["เป้หยอดปุ๋ย 30L เครื่องหว่านปุ๋ย", "sprayer"],
+    ["เครื่องอบผลไม้แห้ง 5 ชั้น Food Dehydrator อบอาหารสัตว์", "food-dryer"],
+    ["เครื่องย่อยกิ่งไม้ เครื่องยนต์ 7 แรง", "shredder"],
+    ["กล้องวงจรปิดใส่ซิม 4G กันน้ำ", "farm-camera"],
+    ["หัวหนีบมือถือ สำหรับขาตั้งกล้อง", null],
+    ["ถุงมือการเลี้ยงผึ้ง หนังตาข่าย", "beekeeping"],
+    ["ถังเก็บน้ำ PE 1000 ลิตร", "water-tank"],
+  ];
+  for (const [name, type] of cases) {
+    assert.equal(classifyProduct(product(name))?.type ?? null, type, name);
+  }
+});
+
+test("new topic rules and the crop-care fallback produce a context", () => {
+  assert.ok(articleContext("แปรรูปกล้วยตาก ขายออนไลน์")?.types.includes("food-dryer"));
+  assert.ok(articleContext("ติดกล้องวงจรปิดในฟาร์ม")?.types.includes("farm-camera"));
+  assert.ok(articleContext("เพลี้ยไฟในมะม่วง")?.types.includes("biocontrol"));
+  // "ไร่" must not trigger the mite rule.
+  assert.equal(articleContext("ราคาที่ดินต่อไร่ ปี 2569")?.types.includes("biocontrol") ?? false, false);
+  // A crop-only title falls back to crop-care gear; an animal-only one does not.
+  assert.ok(articleContext("ทุเรียนหมอนทอง นอกฤดู")?.types.includes("pruning-tool"));
+  assert.equal(articleContext("กระต่ายสายพันธุ์ยอดนิยม"), null);
+  assert.equal(articleContext("ขายส้มโอส่งออกยุโรป ราคาต่างกันแค่ไหน"), null);
+});
+
 test("respects max and perType, and is deterministic", () => {
   const a = recommendProducts(catalog, HOME_CONTEXT, { max: 3, perType: 1 });
   const b = recommendProducts(catalog, HOME_CONTEXT, { max: 3, perType: 1 });

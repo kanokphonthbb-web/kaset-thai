@@ -3,6 +3,7 @@
 // ลิสต์ราคาพร้อมช่องค้นหา + ตัวกรองหมวด — กรองฝั่ง client (ข้อมูลรายวันมี ~20-60 ใบ)
 // ตัวการ์ดใช้สไตล์เดิมของหน้า /prices ทุกอย่าง ไม่เปลี่ยนดีไซน์
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { baht } from "@/lib/format";
 import { track } from "@/lib/analytics";
 
@@ -17,6 +18,8 @@ export interface PriceCard {
   unit: string | null;
   /** วันที่ข้อมูล format th-TH แล้วจากฝั่ง server */
   sourceDateTh: string;
+  /** ลิงก์หน้ารายสินค้า /prices/[slug] (ถ้ามี) */
+  href?: string;
 }
 
 export default function PriceList({ rows }: { rows: PriceCard[] }) {
@@ -88,7 +91,9 @@ export default function PriceList({ rows }: { rows: PriceCard[] }) {
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((row) => (
             <div key={row.key} className="rounded-2xl bg-mist p-6">
-              <h2 className="font-display text-lg font-bold text-ink">{row.productName}</h2>
+              <h2 className="font-display text-lg font-bold text-ink">
+                {row.href ? <Link href={row.href} className="hover:underline">{row.productName}</Link> : row.productName}
+              </h2>
               <p className="mt-1 text-xs text-stone">{row.priceTypeLabel}</p>
               <p className="mt-3 font-display text-2xl font-bold text-ink">
                 {row.priceAvg != null ? baht(row.priceAvg) : "-"}
@@ -100,6 +105,7 @@ export default function PriceList({ rows }: { rows: PriceCard[] }) {
                 </p>
               ) : null}
               <p className="mt-2 text-xs text-stone">ข้อมูลวันที่ {row.sourceDateTh}</p>
+              {row.href ? <Link href={row.href} className="mt-2 inline-block text-xs underline">ดูกราฟย้อนหลัง</Link> : null}
             </div>
           ))}
         </div>

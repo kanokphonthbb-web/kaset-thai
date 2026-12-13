@@ -42,6 +42,7 @@ export const NAV_LINKS = [
   { label: "ต้นทุนกำไร", href: "/cost-profit" },
   { label: "ตลาดเกษตร", href: "/market" },
   { label: "เครื่องมือ", href: "/tools" },
+  { label: "พลังงานสะอาด", href: "/solar-energy" },
   { label: "อากาศ", href: "/weather" },
   { label: "ข่าว/กฎหมาย", href: "/agri-news-law-standards" },
   { label: "สินค้าเพื่อการเกษตร", href: "/products" },
@@ -119,6 +120,14 @@ export const CATEGORIES: Category[] = [
     title: "เทคโนโลยีและเครื่องมือ",
     description: "เครื่องมือเกษตร โดรน เซนเซอร์ ระบบน้ำอัตโนมัติ และ Smart Farm",
     tags: ["Smart Farm", "โดรน", "IoT"],
+  },
+  {
+    slug: "solar-energy",
+    href: "/solar-energy",
+    icon: "☀️",
+    title: "พลังงานแสงอาทิตย์",
+    description: "โซลาร์เซลล์สำหรับบ้านและฟาร์ม ปั๊มน้ำโซลาร์ อินเวอร์เตอร์ แบตเตอรี่ การติดตั้ง และความคุ้มค่า",
+    tags: ["โซลาร์เซลล์", "ปั๊มน้ำโซลาร์", "อินเวอร์เตอร์"],
   },
   {
     slug: "agri-news-law-standards",
@@ -427,6 +436,7 @@ export const IMAGES: Record<string, string> = {
   "integrated-farming-1-rai": "https://images.pexels.com/photos/2698449/pexels-photo-2698449.jpeg?auto=compress&cs=tinysrgb&w=1400",
   "before-you-start-farming": "https://images.pexels.com/photos/26833033/pexels-photo-26833033.jpeg?auto=compress&cs=tinysrgb&w=1400",
   "agri-tech-tools": "https://images.pexels.com/photos/9963140/pexels-photo-9963140.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "solar-energy": "https://images.pexels.com/photos/9875414/pexels-photo-9875414.jpeg?auto=compress&cs=tinysrgb&w=1400",
   "agri-news-law-standards": "https://images.pexels.com/photos/32834464/pexels-photo-32834464.jpeg?auto=compress&cs=tinysrgb&w=1400",
 };
 
