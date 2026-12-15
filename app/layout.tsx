@@ -72,6 +72,8 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
+  // Lets the phone tab bar pad itself above the home indicator (safe-area insets)
+  viewportFit: "cover",
 };
 
 const jsonLd = {

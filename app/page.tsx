@@ -14,6 +14,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { REDIRECTED_ARTICLE_SLUGS } from "@/lib/articleSeoRules.mjs";
 import HomeWeatherNow from "@/components/HomeWeatherNow";
+import MobileQuickActions from "@/components/MobileQuickActions";
 import HomePriceBoard, { type HomePriceRow } from "@/components/HomePriceBoard";
 import { getLatestPrices } from "@/lib/agri-data/service";
 
@@ -109,9 +110,10 @@ export default async function HomePage() {
       <Header />
       <main>
         <Hero articleCount={articleCount} />
+        <MobileQuickActions />
 
         {/* Daily farm utility — อากาศ+ราคา แสดงค่าจริงทันที (mist band before the white categories canvas) */}
-        <section id="daily" className="scroll-mt-24 bg-mist py-20">
+        <section id="daily" className="scroll-mt-24 bg-mist py-12 md:py-20">
           <div className="container-x">
             <SectionHeader
               eyebrow="ใช้ได้ทุกวัน"
@@ -137,7 +139,7 @@ export default async function HomePage() {
         </section>
 
         {/* Categories — white canvas */}
-        <section id="categories" className="scroll-mt-24 bg-paper py-20">
+        <section id="categories" className="scroll-mt-24 bg-paper py-12 md:py-20">
           <div className="container-x">
             <SectionHeader
               eyebrow="หมวดความรู้"
@@ -154,7 +156,7 @@ export default async function HomePage() {
 
         {/* Products — soft mist band, deliberately distinct from the linen Tools band right after it */}
         {featuredProducts.length > 0 && (
-          <section id="products" className="scroll-mt-24 bg-mist py-20">
+          <section id="products" className="scroll-mt-24 bg-mist py-12 md:py-20">
             <RecommendationTracker placement="home" />
             <div className="container-x">
               <SectionHeader
@@ -187,7 +189,7 @@ export default async function HomePage() {
         )}
 
         {/* Tools — warm band */}
-        <section id="tools" className="scroll-mt-24 bg-linen py-20">
+        <section id="tools" className="scroll-mt-24 bg-linen py-12 md:py-20">
           <div className="container-x">
             <SectionHeader
               eyebrow="เครื่องมือ"
@@ -209,7 +211,7 @@ export default async function HomePage() {
         </section>
 
         {/* Featured articles — white canvas */}
-        <section id="articles" className="scroll-mt-24 bg-paper py-20">
+        <section id="articles" className="scroll-mt-24 bg-paper py-12 md:py-20">
           <div className="container-x">
             <SectionHeader
               eyebrow="บทความแนะนำ"
@@ -226,7 +228,7 @@ export default async function HomePage() {
 
         {/* Latest articles from CMS (แสดงเมื่อมีบทความเผยแพร่) */}
         {latest.length > 0 && (
-          <section className="bg-linen py-20">
+          <section className="bg-linen py-12 md:py-20">
             <div className="container-x">
               <SectionHeader
                 eyebrow="อัปเดตล่าสุด"
@@ -262,7 +264,7 @@ export default async function HomePage() {
         )}
 
         {/* Closing CTA */}
-        <section id="about" className="scroll-mt-24 bg-paper py-20">
+        <section id="about" className="scroll-mt-24 bg-paper py-12 md:py-20">
           <div className="container-x">
             <div className="rounded-2xl bg-linen px-6 py-16 text-center sm:px-12">
               <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">

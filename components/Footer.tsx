@@ -102,6 +102,11 @@ export default function Footer() {
           </div>
         </div>
       </footer>
+      {/* Keeps the last footer line clear of the phone bottom tab bar */}
+      <div
+        aria-hidden
+        className="h-[calc(3.5rem+env(safe-area-inset-bottom))] bg-mist md:hidden print:hidden"
+      />
     </>
   );
 }

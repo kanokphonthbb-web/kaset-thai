@@ -3,14 +3,16 @@
 import Link from "next/link";
 import { useState } from "react";
 import { NAV_LINKS } from "@/lib/data";
+import MobileTabBar from "./MobileTabBar";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-linen bg-paper/90 backdrop-blur">
       <div className="container-x">
-        <div className="flex items-center justify-between gap-4 py-3 2xl:grid 2xl:grid-cols-[1fr_auto_1fr] 2xl:gap-y-2">
+        <div className="flex items-center justify-between gap-3 py-2 md:gap-4 md:py-3 2xl:grid 2xl:grid-cols-[1fr_auto_1fr] 2xl:gap-y-2">
           {/* Wordmark */}
           <Link
             href="/"
@@ -45,10 +47,36 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-2 2xl:col-start-3 2xl:row-start-1 2xl:justify-self-end">
+            {/* Phone/tablet shortcuts — the bottom tab bar carries the rest of the menu on phones */}
+            <Link
+              href="/search"
+              aria-label="ค้นหาความรู้"
+              className="grid h-11 w-11 place-items-center rounded-full text-ink hover:bg-linen 2xl:hidden"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.8}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+                className="h-6 w-6"
+              >
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="M16 16l4.5 4.5" />
+              </svg>
+            </Link>
+            <Link
+              href="/farm-dashboard"
+              className="flex min-h-[44px] items-center whitespace-nowrap rounded-full border border-ink px-4 text-sm font-semibold text-ink hover:bg-linen md:hidden"
+            >
+              แดชบอร์ด
+            </Link>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="grid h-11 w-11 place-items-center rounded-full border border-ink text-ink 2xl:hidden"
+              className="hidden h-11 w-11 place-items-center rounded-full border border-ink text-ink md:grid 2xl:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "ปิดเมนู" : "เปิดเมนู"}
@@ -62,7 +90,7 @@ export default function Header() {
       {open && (
         <nav
           id="mobile-menu"
-          className="border-t border-linen bg-paper 2xl:hidden"
+          className="hidden border-t border-linen bg-paper md:block 2xl:hidden"
           aria-label="เมนูมือถือ"
         >
           <div className="container-x grid gap-1 py-3">
@@ -88,5 +116,7 @@ export default function Header() {
         </nav>
       )}
     </header>
+    <MobileTabBar />
+    </>
   );
 }
