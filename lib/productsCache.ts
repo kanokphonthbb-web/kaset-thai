@@ -113,3 +113,14 @@ export async function getCachedIndexableProducts(): Promise<Product[]> {
   memo = { key, products };
   return products;
 }
+
+/**
+ * Equivalent to `(await getProductsByCategory(category)).filter(isProductIndexable)`,
+ * served from the same cached rows. Filters on the raw row category (before
+ * PRODUCT_CATEGORY_OVERRIDES), exactly like the database query did.
+ */
+export async function getCachedIndexableProductsByCategory(category: string): Promise<Product[]> {
+  const payload = await getCachedActiveProductRows();
+  const rows = decodeProductRows(payload).filter((row) => row.category === category);
+  return productsFromRows(rows).filter(isProductIndexable);
+}

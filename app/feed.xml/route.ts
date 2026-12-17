@@ -3,7 +3,9 @@ import { SITE_URL } from "@/lib/site";
 import { prisma } from "@/lib/prisma";
 import { REDIRECTED_ARTICLE_SLUGS } from "@/lib/articleSeoRules.mjs";
 
-export const dynamic = "force-dynamic";
+// สร้างแบบ static แล้วรีเฟรชชั่วโมงละครั้ง แทนการ query DB ทุก request
+export const dynamic = "force-static";
+export const revalidate = 3600;
 
 function esc(s: string): string {
   return s

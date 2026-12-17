@@ -7,11 +7,10 @@ import ProductCard from "@/components/ProductCard";
 import SectionHeader from "@/components/SectionHeader";
 import { productCatalogPage } from "@/lib/productCatalog";
 import {
-  getProductsByCategory,
-  isProductIndexable,
   productDisplayName,
   productEditorialScore,
 } from "@/lib/products";
+import { getCachedIndexableProductsByCategory } from "@/lib/productsCache";
 import {
   getProductCategoryInfo,
   PRODUCT_CATEGORIES,
@@ -56,8 +55,7 @@ export default async function ProductCategoryPage({ params, searchParams }: Page
   const category = getProductCategoryInfo(params.slug);
   if (!category) notFound();
 
-  const products = (await getProductsByCategory(category.slug))
-    .filter(isProductIndexable)
+  const products = (await getCachedIndexableProductsByCategory(category.slug))
     .sort(
       (left, right) =>
         productEditorialScore(right) - productEditorialScore(left) ||

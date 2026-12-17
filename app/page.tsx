@@ -9,7 +9,7 @@ import RecommendationTracker from "@/components/RecommendationTracker";
 import { HOME_CONTEXT, productCardName, recommendProducts } from "@/lib/productRelevance";
 import SectionHeader from "@/components/SectionHeader";
 import { CATEGORIES, TOOLS, ARTICLES } from "@/lib/data";
-import { getAllProducts, isProductIndexable } from "@/lib/products";
+import { getCachedIndexableProducts } from "@/lib/productsCache";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { REDIRECTED_ARTICLE_SLUGS } from "@/lib/articleSeoRules.mjs";
@@ -19,7 +19,7 @@ import HomePriceBoard, { type HomePriceRow } from "@/components/HomePriceBoard";
 import { getLatestPrices } from "@/lib/agri-data/service";
 
 // ISR: หน้าแรก static แต่ทยอยดึงบทความ CMS ล่าสุดทุก 5 นาที
-export const revalidate = 300;
+export const revalidate = 3600;
 
 // หน้าแรกแสดงเครื่องมือชุดคัดสรร 8 ตัว (เดิม+ใหม่) — ทั้งหมดดูได้ที่ /tools
 const FEATURED_TOOL_HREFS = [
@@ -64,7 +64,7 @@ async function getPublishedCount() {
 
 async function getFeaturedProducts() {
   try {
-    const products = (await getAllProducts()).filter(isProductIndexable);
+    const products = await getCachedIndexableProducts();
     // อุปกรณ์เกษตรที่ใช้ได้กว้าง หนึ่งชิ้นต่อประเภท (ไม่สุ่มจากหมวดบทความ)
     const featured = recommendProducts(products, HOME_CONTEXT, { max: 8, perType: 1 });
     return { featured, total: products.length };

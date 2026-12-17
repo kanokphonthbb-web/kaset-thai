@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { ARTICLES_CACHE_TAG } from "@/lib/articleListCache";
 import { redirect } from "next/navigation";
 import { prisma } from "./prisma";
 import {
@@ -133,6 +134,7 @@ export async function savePostAction(
     },
   });
 
+  revalidateTag(ARTICLES_CACHE_TAG);
   revalidatePath("/blog");
   revalidatePath(`/articles/${slug}`);
   revalidatePath("/blog/category/[slug]", "page");
@@ -142,6 +144,7 @@ export async function savePostAction(
 
 export async function deletePostAction(id: string) {
   const deleted = await prisma.article.delete({ where: { id } });
+  revalidateTag(ARTICLES_CACHE_TAG);
   revalidatePath("/blog");
   revalidatePath(`/articles/${deleted.slug}`);
   revalidatePath("/blog/category/[slug]", "page");

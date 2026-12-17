@@ -17,7 +17,7 @@ import {
 // Cache the generated sitemap instead of querying Turso on every crawler hit.
 // Article lastmod uses contentUpdatedAt so unrelated DB backfills do not emit false freshness.
 export const dynamic = "force-static";
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [

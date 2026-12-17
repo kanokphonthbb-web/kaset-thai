@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { searchContent, type SearchResult } from "@/lib/data";
-import { prisma } from "@/lib/prisma";
-import { REDIRECTED_ARTICLE_SLUGS } from "@/lib/articleSeoRules.mjs";
+import { getArticleSearchIndex, searchArticleIndex } from "@/lib/articleListCache";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,24 +13,10 @@ export async function GET(req: Request) {
   const staticResults = searchContent(q);
 
   // 2) บทความจากระบบหลังบ้าน (CMS) ที่เผยแพร่แล้ว
+  // อ่านจาก index ในหน่วยความจำ (รีเฟรชชั่วโมงละครั้ง) แทนการ scan ตาราง Article ทุกครั้งที่ค้นหา
   let cmsResults: SearchResult[] = [];
   try {
-    const posts = await prisma.article.findMany({
-      where: {
-        status: "published",
-        slug: { notIn: [...REDIRECTED_ARTICLE_SLUGS] },
-        OR: [
-          { title: { contains: q } },
-          { excerpt: { contains: q } },
-          { content: { contains: q } },
-          { focusKeyword: { contains: q } },
-          { metaDescription: { contains: q } },
-        ],
-      },
-      orderBy: { publishedAt: "desc" },
-      take: 20,
-      select: { title: true, slug: true, excerpt: true },
-    });
+    const posts = searchArticleIndex(await getArticleSearchIndex(), q, 20);
     cmsResults = posts.map((p) => ({
       type: "บทความ" as const,
       title: p.title,
@@ -52,5 +37,8 @@ export async function GET(req: Request) {
     results.push(r);
   }
 
-  return NextResponse.json({ results });
+  return NextResponse.json(
+    { results },
+    { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } },
+  );
 }

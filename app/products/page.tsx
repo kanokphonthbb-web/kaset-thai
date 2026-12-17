@@ -6,11 +6,10 @@ import ProductCard from "@/components/ProductCard";
 import SectionHeader from "@/components/SectionHeader";
 import { CATEGORIES } from "@/lib/data";
 import {
-  getAllProducts,
-  isProductIndexable,
   productDisplayName,
   productEditorialScore,
 } from "@/lib/products";
+import { getCachedIndexableProducts } from "@/lib/productsCache";
 import {
   normalizeCatalogQuery,
   PRODUCT_OTHER_CATEGORY,
@@ -90,7 +89,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
 
   // Keep the full catalog on the server. Only the current 24 results become HTML;
   // no 1,000+ product array is serialized into the browser hydration payload.
-  const allProducts = (await getAllProducts()).filter(isProductIndexable).sort(
+  const allProducts = [...(await getCachedIndexableProducts())].sort(
     (left, right) =>
       productEditorialScore(right) - productEditorialScore(left) ||
       productDisplayName(left).localeCompare(productDisplayName(right), "th"),

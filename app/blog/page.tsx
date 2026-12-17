@@ -1,15 +1,11 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { prisma } from "@/lib/prisma";
 import { pageMeta } from "@/lib/seo";
-import { REDIRECTED_ARTICLE_SLUGS } from "@/lib/articleSeoRules.mjs";
 import { notFound } from "next/navigation";
-import type { Prisma } from "@prisma/client";
 import { CATEGORIES } from "@/lib/data";
 import { categoryArchiveHref } from "@/lib/articleDiscovery";
-
-export const dynamic = "force-dynamic";
+import { getCachedBlogPage, type BlogListPost } from "@/lib/articleListCache";
 
 const PER_PAGE = 12;
 
@@ -38,36 +34,10 @@ export default async function BlogIndex({
   searchParams?: { page?: string };
 }) {
   const currentPage = pageNumber(searchParams?.page);
-  const publishedWhere = {
-    status: "published",
-    slug: { notIn: [...REDIRECTED_ARTICLE_SLUGS] },
-  } satisfies Prisma.ArticleWhereInput;
-
-  let posts: {
-    slug: string;
-    title: string;
-    excerpt: string;
-    coverImage: string;
-    category: { name: string } | null;
-  }[] = [];
+  let posts: BlogListPost[] = [];
   let total = 0;
   try {
-    [total, posts] = await Promise.all([
-      prisma.article.count({ where: publishedWhere }),
-      prisma.article.findMany({
-        where: publishedWhere,
-        orderBy: { publishedAt: "desc" },
-        skip: (currentPage - 1) * PER_PAGE,
-        take: PER_PAGE,
-        select: {
-          slug: true,
-          title: true,
-          excerpt: true,
-          coverImage: true,
-          category: { select: { name: true } },
-        },
-      }),
-    ]);
+    ({ total, posts } = await getCachedBlogPage(currentPage, PER_PAGE));
   } catch {
     posts = [];
   }

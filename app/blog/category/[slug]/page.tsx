@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import type { Prisma } from "@prisma/client";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CATEGORIES } from "@/lib/data";
-import { prisma } from "@/lib/prisma";
 import { pageMeta } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
-import { REDIRECTED_ARTICLE_SLUGS } from "@/lib/articleSeoRules.mjs";
+import { getCachedCategoryPage, type CategoryListPost } from "@/lib/articleListCache";
 import {
   CATEGORY_ARCHIVE_PER_PAGE,
   categoryArchiveHref,
@@ -54,38 +52,11 @@ export default async function CategoryArchive({ params, searchParams }: PageProp
   if (!category) notFound();
 
   const currentPage = pageNumber(searchParams?.page);
-  const publishedWhere = {
-    status: "published",
-    slug: { notIn: [...REDIRECTED_ARTICLE_SLUGS] },
-    category: { slug: category.slug },
-  } satisfies Prisma.ArticleWhereInput;
-
-  let posts: {
-    slug: string;
-    title: string;
-    excerpt: string;
-    coverImage: string;
-    subcategory: string;
-  }[] = [];
+  let posts: CategoryListPost[] = [];
   let total = 0;
 
   try {
-    [total, posts] = await Promise.all([
-      prisma.article.count({ where: publishedWhere }),
-      prisma.article.findMany({
-        where: publishedWhere,
-        orderBy: [{ publishedAt: "desc" }, { articleNo: "asc" }],
-        skip: (currentPage - 1) * CATEGORY_ARCHIVE_PER_PAGE,
-        take: CATEGORY_ARCHIVE_PER_PAGE,
-        select: {
-          slug: true,
-          title: true,
-          excerpt: true,
-          coverImage: true,
-          subcategory: true,
-        },
-      }),
-    ]);
+    ({ total, posts } = await getCachedCategoryPage(category.slug, currentPage, CATEGORY_ARCHIVE_PER_PAGE));
   } catch {
     posts = [];
   }
