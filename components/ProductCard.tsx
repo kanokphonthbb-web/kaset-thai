@@ -33,6 +33,7 @@ export default function ProductCard({
   return (
     <Link
       href={`/products/${product.slug}`}
+      prefetch={false}
       data-rec-id={recommendation ? product.id : undefined}
       data-rec-type={recommendation?.type}
       data-rec-position={recommendation?.position}
