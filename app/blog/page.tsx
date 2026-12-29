@@ -83,7 +83,7 @@ export default async function BlogIndex({
               <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 {posts.map((p) => (
                   <li key={p.slug}>
-                    <Link href={`/articles/${p.slug}`} className="group flex h-full flex-col">
+                    <Link href={`/articles/${p.slug}`} prefetch={false} className="group flex h-full flex-col">
                       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-linen">
                         {p.coverImage ? (
                           // eslint-disable-next-line @next/next/no-img-element

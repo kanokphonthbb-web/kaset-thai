@@ -7,7 +7,7 @@ export default function ArticleCard({ article }: { article: Article }) {
   const img = imageFor(article.slug, 700);
 
   return (
-    <Link href={`/articles/${article.slug}`} className="group flex h-full flex-col">
+    <Link href={`/articles/${article.slug}`} prefetch={false} className="group flex h-full flex-col">
       {/* Real photo cover — 20px radius */}
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-linen">
         {img ? (
