@@ -1,10 +1,12 @@
 // Publish a batch of written articles to Turso (same gate/compile logic as savePostAction).
-// Usage: npx tsx scripts/publish-batch.mts <payload.json>
+// Usage: npx tsx scripts/publish-batch.mts <payload.json> [--queue P1|P2|P3]
+// --queue keeps the row a draft for /api/cron/publish-queue (same gates, published later, 20 per day).
 // payload.json = [{ slug, html, seoTitle, metaDescription, focusKeyword, excerpt?, coverImage?, faqs?:[{q,a}], articleType? }]
 import { readFileSync } from "node:fs";
 import { createClient } from "@libsql/client";
 import { ensureHeadingIds, htmlToAnalysisBlocks, blocksPlainText } from "../lib/blocks";
 import { validateArticle } from "../lib/articleValidator";
+import { QUEUE_PHASE } from "../lib/publishQueue";
 
 function loadEnv() {
   // prefer .env.vercel (pulled from Vercel), fall back to process.env
@@ -2735,7 +2737,10 @@ export function insertContentImages(html: string, images: string[]): string {
 
 async function main() {
   const file = process.argv[2];
-  if (!file) throw new Error("usage: publish-batch.mts <payload.json>");
+  if (!file) throw new Error("usage: publish-batch.mts <payload.json> [--queue P1|P2|P3]");
+  const queueAt = process.argv.indexOf("--queue");
+  const queue = queueAt > -1 ? process.argv[queueAt + 1] : undefined;
+  if (queueAt > -1 && !/^P[123]$/.test(queue ?? "")) throw new Error("--queue needs P1, P2 or P3");
   const env = loadEnv();
   const url = env.TURSO_DATABASE_URL;
   if (!url) throw new Error("TURSO_DATABASE_URL missing (run: npx vercel env pull .env.vercel --environment=production)");
@@ -2784,6 +2789,19 @@ async function main() {
       const excerpt = (a.excerpt?.trim()) || blocksPlainText(analysisBlocks).slice(0, 150);
       const now = isoTz();
 
+      if (queue) {
+        const res = await db.execute({
+          sql: `UPDATE Article SET content=?, rawHtml=?, format='html', articleType=?, blocksJson='[]',
+                seoTitle=?, metaDescription=?, focusKeyword=?, excerpt=?, coverImage=?, faqJson=?,
+                phase=?, priority=?, updatedAt=? WHERE slug=? AND status='draft'`,
+          args: [content, html, articleType, a.seoTitle || title, a.metaDescription, a.focusKeyword || "",
+                 excerpt, coverImage, JSON.stringify(faqs), QUEUE_PHASE, queue, now, slug],
+        });
+        if (res.rowsAffected === 1) published.push(slug);
+        else failed.push({ slug, errors: ["not a draft, left unchanged"] });
+        continue;
+      }
+
       await db.execute({
         sql: `UPDATE Article SET content=?, rawHtml=?, format='html', articleType=?, blocksJson='[]',
               seoTitle=?, metaDescription=?, focusKeyword=?, excerpt=?, coverImage=?, faqJson=?,
@@ -2823,7 +2841,7 @@ async function main() {
     }
   }
 
-  console.log(JSON.stringify({ published: published.length, failed: failed.length, publishedSlugs: published, failures: failed }, null, 2));
+  console.log(JSON.stringify({ queued: Boolean(queue), published: published.length, failed: failed.length, publishedSlugs: published, failures: failed }, null, 2));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main();
