@@ -2774,7 +2774,9 @@ async function main() {
       if (narrowPool && narrowPool.length > 0) {
         const narrowUrls = new Set(narrowPool.map(toCoverUrl));
         const imgMismatches: string[] = [];
-        if (coverImage && !narrowUrls.has(coverImage)) imgMismatches.push(`cover image not from topical pool: ${coverImage}`);
+        // coverVerified: the cover was opened and checked against the topic by a person or agent
+        // (used when every pool photo is already another article's cover). Body images stay gated.
+        if (coverImage && !a.coverVerified && !narrowUrls.has(coverImage)) imgMismatches.push(`cover image not from topical pool: ${coverImage}`);
         for (const u of contentImages) if (u && !narrowUrls.has(u)) imgMismatches.push(`content image not from topical pool: ${u}`);
         if (imgMismatches.length > 0) { failed.push({ slug, errors: imgMismatches }); continue; }
       }
